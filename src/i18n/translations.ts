@@ -113,8 +113,8 @@ export const translations = {
 
   'about.missionTitle': { en: 'Our Mission', id: 'Misi Kami' },
   'about.missionDesc': {
-    en: 'LoveConnect was born from a simple idea: that the best moments in life are the ones where we truly connect with others. In a world of digital noise, we build tools that help you tune back into what matters.',
-    id: 'LoveConnect lahir dari ide sederhana: momen terbaik dalam hidup adalah saat kita benar-benar terhubung dengan orang lain. Di tengah hiruk-pikuk dunia digital, kami membangun alat yang membantu kamu kembali fokus pada hal yang benar-benar penting.',
+    en: 'Truth or Truth was born from a simple idea: that the best moments in life are the ones where we truly connect with others. In a world of digital noise, we build tools that help you tune back into what matters.',
+    id: 'Truth or Truth lahir dari ide sederhana: momen terbaik dalam hidup adalah saat kita benar-benar terhubung dengan orang lain. Di tengah hiruk-pikuk dunia digital, kami membangun alat yang membantu kamu kembali fokus pada hal yang benar-benar penting.',
   },
   'about.card1Title': { en: 'Deepen Intimacy', id: 'Perdalam Keintiman' },
   'about.card1Desc': {
@@ -128,8 +128,8 @@ export const translations = {
   },
   'about.card3Title': { en: 'Privacy First', id: 'Privasi Diutamakan' },
   'about.card3Desc': {
-    en: 'Your conversations are your own. LoveConnect runs entirely in your browser, ensuring that your intimate moments stay private.',
-    id: 'Percakapan kalian adalah milik kalian sendiri. LoveConnect berjalan sepenuhnya di browser kamu, memastikan momen pribadi kalian tetap rahasia.',
+    en: 'Your conversations are your own. Truth or Truth runs entirely in your browser, ensuring that your intimate moments stay private.',
+    id: 'Percakapan kalian adalah milik kalian sendiri. Truth or Truth berjalan sepenuhnya di browser kamu, memastikan momen pribadi kalian tetap rahasia.',
   },
   'about.card4Title': { en: 'AI-Powered Magic', id: 'Keajaiban Bertenaga AI' },
   'about.card4Desc': {
@@ -138,23 +138,23 @@ export const translations = {
   },
   'about.ctaTitle': { en: 'Ready to Connect?', id: 'Siap Terhubung?' },
   'about.ctaDesc': {
-    en: 'Join thousands of couples and friends who have transformed their communication through LoveConnect.',
-    id: 'Bergabunglah dengan ribuan pasangan dan teman yang telah mengubah cara mereka berkomunikasi lewat LoveConnect.',
+    en: 'Join thousands of couples and friends who have transformed their communication through Truth or Truth.',
+    id: 'Bergabunglah dengan ribuan pasangan dan teman yang telah mengubah cara mereka berkomunikasi lewat Truth or Truth.',
   },
   'about.ctaButton': { en: 'Start Journey', id: 'Mulai Perjalanan' },
 
   'faq.title': { en: 'Frequently Asked', id: 'Pertanyaan Umum' },
   'faq.subtitle': {
-    en: 'Everything you need to know about the LoveConnect experience.',
-    id: 'Semua yang perlu kamu tahu soal pengalaman LoveConnect.',
+    en: 'Everything you need to know about the Truth or Truth experience.',
+    id: 'Semua yang perlu kamu tahu soal pengalaman Truth or Truth.',
   },
   'faq.cat.basics': { en: 'Game Basics', id: 'Dasar Permainan' },
   'faq.cat.modes': { en: 'Game Modes', id: 'Mode Permainan' },
   'faq.cat.privacy': { en: 'Privacy & Technology', id: 'Privasi & Teknologi' },
-  'faq.q1': { en: 'What is LoveConnect?', id: 'Apa itu LoveConnect?' },
+  'faq.q1': { en: 'What is Truth or Truth?', id: 'Apa itu Truth or Truth?' },
   'faq.a1': {
-    en: 'LoveConnect is an interactive deep conversation and relationship game designed to build stronger bonds, improve communication, and bring fun to your relationship through curated question modes.',
-    id: 'LoveConnect adalah permainan obrolan mendalam dan hubungan yang interaktif, dirancang untuk mempererat ikatan, memperbaiki komunikasi, dan menghadirkan keseruan lewat mode pertanyaan yang telah dikurasi.',
+    en: 'Truth or Truth is an interactive deep conversation and relationship game designed to build stronger bonds, improve communication, and bring fun to your relationship through curated question modes.',
+    id: 'Truth or Truth adalah permainan obrolan mendalam dan hubungan yang interaktif, dirancang untuk mempererat ikatan, memperbaiki komunikasi, dan menghadirkan keseruan lewat mode pertanyaan yang telah dikurasi.',
   },
   'faq.q2': { en: 'Do we have to answer every question?', id: 'Apakah kami harus jawab semua pertanyaan?' },
   'faq.a2': {
@@ -181,8 +181,8 @@ export const translations = {
   },
   'faq.q6': { en: 'Where is my data stored?', id: 'Di mana data saya disimpan?' },
   'faq.a6': {
-    en: "LoveConnect is a privacy-first app. All game logic runs locally in your browser. We don't save your answers or personal data on any server.",
-    id: 'LoveConnect mengutamakan privasi. Semua logika permainan berjalan lokal di browser kamu. Kami tidak menyimpan jawaban atau data pribadi kamu di server mana pun.',
+    en: "Truth or Truth is a privacy-first app. All game logic runs locally in your browser. We don't save your answers or personal data on any server.",
+    id: 'Truth or Truth mengutamakan privasi. Semua logika permainan berjalan lokal di browser kamu. Kami tidak menyimpan jawaban atau data pribadi kamu di server mana pun.',
   },
   'faq.q7': { en: 'Is an AI generating these questions?', id: 'Apakah pertanyaan ini dibuat oleh AI?' },
   'faq.a7': {

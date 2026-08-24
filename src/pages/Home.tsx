@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Heart,
@@ -155,8 +156,9 @@ function ModeCard({ cfg, index, onClick }: { cfg: ModeConfig; index: number; onC
         isPaper
           ? {
               background: 'var(--color-surface)',
-              border: '1px solid var(--color-hairline)',
-              borderTop: `3px solid ${cfg.color}`,
+              borderWidth: '3px 1px 1px 1px',
+              borderStyle: 'solid',
+              borderColor: `${cfg.color} var(--color-hairline) var(--color-hairline) var(--color-hairline)`,
               boxShadow: hovered
                 ? '0 18px 34px rgba(36,31,22,0.16), 0 3px 8px rgba(36,31,22,0.1)'
                 : '0 2px 4px rgba(36,31,22,0.08), 0 8px 18px rgba(36,31,22,0.07)',
@@ -166,8 +168,9 @@ function ModeCard({ cfg, index, onClick }: { cfg: ModeConfig; index: number; onC
               background: hovered
                 ? `linear-gradient(160deg, rgba(${cfg.colorRgb},0.1) 0%, rgba(255,255,255,0.05) 100%)`
                 : 'rgba(255,255,255,0.055)',
-              border: `1px solid rgba(${cfg.colorRgb},${hovered ? '0.35' : '0.15'})`,
-              borderTop: `3px solid ${cfg.color}`,
+              borderWidth: '3px 1px 1px 1px',
+              borderStyle: 'solid',
+              borderColor: `${cfg.color} rgba(${cfg.colorRgb},${hovered ? '0.35' : '0.15'}) rgba(${cfg.colorRgb},${hovered ? '0.35' : '0.15'}) rgba(${cfg.colorRgb},${hovered ? '0.35' : '0.15'})`,
               boxShadow: hovered
                 ? `0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(${cfg.colorRgb},0.12), inset 0 1px 0 rgba(${cfg.colorRgb},0.2)`
                 : '0 4px 24px rgba(0,0,0,0.4)',
@@ -962,6 +965,7 @@ function OracleCard({
 export default function Home() {
   const { language, t } = useLanguage();
   const { isPaper } = useTheme();
+  const navigate = useNavigate();
   const [currentQuestion, setCurrentQuestion] = useState<string | null>(null);
   const [currentVersusQuestion, setCurrentVersusQuestion] = useState<VersusQuestion | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -999,8 +1003,8 @@ export default function Home() {
 
   useEffect(() => {
     document.title = mode && activeCfg
-      ? `${activeCfg.label} | LoveConnect`
-      : 'LoveConnect — Deep Conversation & Relationship Game';
+      ? `${activeCfg.label} | Truth or Truth`
+      : 'Truth or Truth — Deep Conversation & Relationship Game';
   }, [mode, activeCfg]);
 
   const renderFormattedText = (text: string, type: Mode) => {
@@ -1143,16 +1147,16 @@ export default function Home() {
                 </p>
               </motion.div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-                {modeConfigs.map((cfg, i) => (
-                  <ModeCard
-                    key={cfg.key}
-                    cfg={cfg}
-                    index={i}
-                    onClick={() => generateQuestion(cfg.key)}
-                  />
-                ))}
-              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 w-full">
+              {modeConfigs.map((cfg, idx) => (
+                <ModeCard
+                  key={cfg.key}
+                  cfg={cfg}
+                  index={idx}
+                  onClick={() => navigate('/play/' + cfg.key)}
+                />
+              ))}
+            </div>
             </motion.div>
           ) : (
             /* ── Oracle Question Card ── */

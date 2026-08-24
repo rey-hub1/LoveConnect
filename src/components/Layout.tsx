@@ -108,7 +108,7 @@ export default function Layout({ children }: LayoutProps) {
                       color: 'var(--color-ink)',
                     }}
                   >
-                    LoveConnect
+                    Truth or Truth
                   </h1>
                   <div style={{ width: '100%', height: 1, background: 'var(--color-hairline)' }} />
                 </div>
@@ -125,7 +125,7 @@ export default function Layout({ children }: LayoutProps) {
                     filter: 'drop-shadow(0 2px 20px rgba(201,169,110,0.15))',
                   }}
                 >
-                  LoveConnect
+                  Truth or Truth
                 </h1>
               )}
             </Link>

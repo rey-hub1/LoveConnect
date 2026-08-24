@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import FAQ from './pages/FAQ';
 import Contact from './pages/Contact';
+import Play from './pages/Play';
 
 export default function App() {
   const location = useLocation();
@@ -16,6 +17,7 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/play/:modeId" element={<Play />} />
       </Routes>
     </AnimatePresence>
   );

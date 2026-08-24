@@ -51,7 +51,7 @@ export default function Contact() {
               </div>
               <div>
                 <p className="text-[10px] uppercase tracking-widest text-ink-faint font-bold mb-1">{t('contact.emailUs')}</p>
-                <p className="text-ink hover:text-brand-pink transition-colors cursor-pointer">hello@loveconnect.app</p>
+                <p className="text-ink hover:text-brand-pink transition-colors cursor-pointer">hello@truthtortruth.app</p>
               </div>
             </div>
 
