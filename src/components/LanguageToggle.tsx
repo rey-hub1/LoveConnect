@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import { motion } from 'motion/react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export default function LanguageToggle() {
@@ -12,7 +13,7 @@ export default function LanguageToggle() {
   return (
     <div
       className="inline-flex items-center rounded-full p-0.5 select-none"
-      style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(201,169,110,0.25)' }}
+      style={{ background: 'var(--color-surface-soft)', border: '1px solid var(--color-hairline)' }}
       role="group"
       aria-label="Language switch"
     >
@@ -24,13 +25,19 @@ export default function LanguageToggle() {
             type="button"
             onClick={() => setLanguage(lang)}
             aria-pressed={active}
-            className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest transition-all duration-200"
-            style={{
-              background: active ? 'linear-gradient(135deg, #c9a96e, #e07a6e)' : 'transparent',
-              color: active ? '#0e080b' : 'rgba(240,230,222,0.5)',
-            }}
+            className="relative px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest transition-colors duration-200"
+            style={{ color: active ? 'var(--color-bg)' : 'var(--color-ink-faint)' }}
           >
-            {lang}
+            {active && (
+              <motion.span
+                layoutId="lang-active-pill"
+                transition={{ type: 'spring', stiffness: 500, damping: 38 }}
+                className="absolute inset-0 rounded-full"
+                style={{ background: 'var(--accent-grad)' }}
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative z-10">{lang}</span>
           </button>
         );
       })}

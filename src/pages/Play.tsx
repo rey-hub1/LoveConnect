@@ -11,7 +11,6 @@ import {
   Moon,
   Stars,
   MessageCircle,
-  Sparkles,
   User,
   Users,
   Swords,
@@ -33,6 +32,7 @@ import { familyQuestions } from '../data/familyQuestions';
 import Layout from '../components/Layout';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useTheme } from '../theme/ThemeContext';
+import { CardDecor, ThemeLoader, VERSUS_COLORS } from '../theme/scenes';
 
 type Mode = 'casual' | 'deep' | 'versus' | 'married' | 'boysgang' | 'girlsgang' | 'family';
 
@@ -114,16 +114,6 @@ const PAPER_TILTS = [-1.4, 1.1, -0.7, 1.6, -1.1, 0.8, -1.3];
    real index card's rule line doesn't change with what's written on it. */
 const PAPER_MARGIN_LINE = 'rgba(163,58,50,0.32)';
 
-/* Fixed boy/girl accent colors used throughout Versus mode, per theme. */
-const VERSUS_BOY_COLOR = {
-  noir: { color: '#2a9d8f', colorRgb: '42,157,143' },
-  paper: { color: '#1f6b61', colorRgb: '31,107,97' },
-};
-const VERSUS_GIRL_COLOR = {
-  noir: { color: '#e07a6e', colorRgb: '224,122,110' },
-  paper: { color: '#a1443a', colorRgb: '161,68,58' },
-};
-
 function OrnamentDivider({ color }: { color: string }) {
   return (
     <div className="flex items-center gap-2 my-3" style={{ color }}>
@@ -160,14 +150,14 @@ function ModeCard({ cfg, index, onClick }: { cfg: ModeConfig; index: number; onC
               borderStyle: 'solid',
               borderColor: `${cfg.color} var(--color-hairline) var(--color-hairline) var(--color-hairline)`,
               boxShadow: hovered
-                ? '0 18px 34px rgba(36,31,22,0.16), 0 3px 8px rgba(36,31,22,0.1)'
-                : '0 2px 4px rgba(36,31,22,0.08), 0 8px 18px rgba(36,31,22,0.07)',
+                ? '0 18px 34px rgba(var(--ink-rgb),0.16), 0 3px 8px rgba(var(--ink-rgb),0.1)'
+                : '0 2px 4px rgba(var(--ink-rgb),0.08), 0 8px 18px rgba(var(--ink-rgb),0.07)',
               transition: 'box-shadow 0.35s cubic-bezier(0.23,1,0.32,1)',
             }
           : {
               background: hovered
-                ? `linear-gradient(160deg, rgba(${cfg.colorRgb},0.1) 0%, rgba(255,255,255,0.05) 100%)`
-                : 'rgba(255,255,255,0.055)',
+                ? `linear-gradient(160deg, rgba(${cfg.colorRgb},0.1) 0%, rgba(var(--glass-rgb),0.05) 100%)`
+                : 'rgba(var(--glass-rgb),0.055)',
               borderWidth: '3px 1px 1px 1px',
               borderStyle: 'solid',
               borderColor: `${cfg.color} rgba(${cfg.colorRgb},${hovered ? '0.35' : '0.15'}) rgba(${cfg.colorRgb},${hovered ? '0.35' : '0.15'}) rgba(${cfg.colorRgb},${hovered ? '0.35' : '0.15'})`,
@@ -178,6 +168,7 @@ function ModeCard({ cfg, index, onClick }: { cfg: ModeConfig; index: number; onC
             }
       }
     >
+      <CardDecor accent={cfg.color} accentRgb={cfg.colorRgb} hovered={hovered} />
       {/* Pushpin — paper only, sells the "pinned index card" read.
           Card wrapper is overflow-hidden, so this sits just inside the
           top-left margin gutter rather than straddling the edge. */}
@@ -188,7 +179,7 @@ function ModeCard({ cfg, index, onClick }: { cfg: ModeConfig; index: number; onC
             top: 10, left: 12,
             color: cfg.color,
             transform: 'rotate(-28deg)',
-            filter: 'drop-shadow(0 2px 2px rgba(36,31,22,0.35))',
+            filter: 'drop-shadow(0 2px 2px rgba(var(--ink-rgb),0.35))',
             zIndex: 20,
           }}
         >
@@ -255,7 +246,7 @@ function ModeCard({ cfg, index, onClick }: { cfg: ModeConfig; index: number; onC
               bottom: 2, right: 2, width: 22, height: 22,
               background: 'var(--color-surface)',
               clipPath: 'polygon(100% 0, 100% 100%, 0 100%)',
-              boxShadow: 'inset 1.5px 1.5px 3px rgba(36,31,22,0.3)',
+              boxShadow: 'inset 1.5px 1.5px 3px rgba(var(--ink-rgb),0.3)',
             }}
           />
         </>
@@ -286,8 +277,9 @@ function ModeCard({ cfg, index, onClick }: { cfg: ModeConfig; index: number; onC
           className="font-serif italic leading-tight"
           style={{
             fontSize: 'clamp(1.5rem, 3vw, 1.9rem)',
+            fontFamily: 'var(--font-display)',
             fontWeight: 400,
-            color: isPaper ? 'var(--color-ink)' : '#ffffff',
+            color: isPaper ? 'var(--color-ink)' : 'var(--color-ink)',
             textShadow: isPaper ? 'none' : `0 0 30px rgba(${cfg.colorRgb},0.4)`,
           }}
         >
@@ -299,7 +291,7 @@ function ModeCard({ cfg, index, onClick }: { cfg: ModeConfig; index: number; onC
         {/* Description */}
         <p
           className="text-sm leading-relaxed flex-1"
-          style={{ color: isPaper ? 'var(--color-ink-soft)' : 'rgba(240,230,222,0.88)', fontWeight: 400 }}
+          style={{ color: isPaper ? 'var(--color-ink-soft)' : 'rgba(var(--ink-rgb),0.88)', fontWeight: 400 }}
         >
           {cfg.desc}
         </p>
@@ -367,7 +359,7 @@ function VersusVoteButton({
       className="flex-1 flex flex-col items-center justify-center py-6 gap-3 relative overflow-hidden transition-colors"
       style={{
         background: hovered ? `rgba(${colorRgb},0.14)` : `rgba(${colorRgb},0.04)`,
-        borderRight: side === 'left' ? `1px solid ${isPaper ? 'var(--color-hairline)' : 'rgba(255,255,255,0.06)'}` : undefined,
+        borderRight: side === 'left' ? `1px solid ${isPaper ? 'var(--color-hairline)' : 'rgba(var(--glass-rgb),0.06)'}` : undefined,
         transition: 'background 0.25s ease',
       }}
     >
@@ -441,25 +433,25 @@ function OracleCard({
   renderFormattedText, onNext, onVersusVote, onReset, onChangeMode,
 }: OracleCardProps) {
   const { t } = useLanguage();
-  const { isPaper } = useTheme();
-  const color = activeCfg?.color ?? (isPaper ? '#8a6a2f' : '#c9a96e');
-  const rgb = activeCfg?.colorRgb ?? (isPaper ? '138,106,47' : '201,169,110');
+  const { theme, isPaper } = useTheme();
+  const color = activeCfg?.color ?? 'var(--color-brand-gold)';
+  const rgb = activeCfg?.colorRgb ?? 'var(--accent-rgb)';
   const boyLabel = t('home.boyLabel');
   const girlLabel = t('home.girlLabel');
 
-  const boyC = isPaper ? VERSUS_BOY_COLOR.paper : VERSUS_BOY_COLOR.noir;
-  const girlC = isPaper ? VERSUS_GIRL_COLOR.paper : VERSUS_GIRL_COLOR.noir;
-  const roseColor = isPaper ? '#a1443a' : '#e07a6e';
-  const goldColor = isPaper ? '#8a6a2f' : '#c9a96e';
-  const goldRgb = isPaper ? '138,106,47' : '201,169,110';
+  const boyC = VERSUS_COLORS[theme].boy;
+  const girlC = VERSUS_COLORS[theme].girl;
+  const roseColor = 'var(--color-brand-rose)';
+  const goldColor = 'var(--color-brand-gold)';
+  const goldRgb = 'var(--accent-rgb)';
 
-  const textPrimary = isPaper ? 'var(--color-ink)' : '#f5ede8';
-  const textSoft = isPaper ? 'var(--color-ink-soft)' : 'rgba(240,230,222,0.65)';
-  const textFaint = isPaper ? 'var(--color-ink-faint)' : 'rgba(240,230,222,0.4)';
-  const textFainter = isPaper ? 'var(--color-ink-faint)' : 'rgba(240,230,222,0.3)';
-  const hairline = isPaper ? 'var(--color-hairline)' : 'rgba(255,255,255,0.08)';
-  const hairlineSoft = isPaper ? 'var(--color-hairline)' : 'rgba(255,255,255,0.06)';
-  const surfaceTint = isPaper ? 'var(--color-surface-soft)' : 'rgba(255,255,255,0.03)';
+  const textPrimary = 'var(--color-ink)';
+  const textSoft = 'var(--color-ink-soft)';
+  const textFaint = 'var(--color-ink-faint)';
+  const textFainter = 'var(--color-ink-faint)';
+  const hairline = 'var(--color-hairline)';
+  const hairlineSoft = 'var(--color-hairline)';
+  const surfaceTint = 'var(--color-surface-soft)';
 
   const completionQuote =
     mode === 'married' ? t('home.quote.married')
@@ -489,7 +481,7 @@ function OracleCard({
               borderColor: isPaper
                 ? `var(--color-hairline) var(--color-hairline) var(--color-hairline) ${color}`
                 : `rgba(${rgb},0.1) rgba(${rgb},0.1) rgba(${rgb},0.1) rgba(${rgb},0.3)`,
-              boxShadow: isPaper ? '0 6px 16px rgba(36,31,22,0.06)' : '0 12px 40px rgba(0,0,0,0.35)',
+              boxShadow: isPaper ? '0 6px 16px rgba(var(--ink-rgb),0.06)' : '0 12px 40px rgba(0,0,0,0.35)',
               zIndex: 0,
             }}
           />
@@ -498,8 +490,8 @@ function OracleCard({
             style={{
               top: 16, bottom: -16,
               transform: 'rotate(1.5deg) scaleX(0.92)',
-              background: isPaper ? 'var(--color-surface-soft)' : 'rgba(255,255,255,0.015)',
-              border: isPaper ? '1px solid var(--color-hairline)' : '1px solid rgba(255,255,255,0.04)',
+              background: isPaper ? 'var(--color-surface-soft)' : 'rgba(var(--glass-rgb),0.015)',
+              border: isPaper ? '1px solid var(--color-hairline)' : '1px solid rgba(var(--glass-rgb),0.04)',
               zIndex: 0,
             }}
           />
@@ -519,17 +511,18 @@ function OracleCard({
             zIndex: 2,
             background: isPaper
               ? 'var(--color-surface-strong)'
-              : `linear-gradient(145deg, rgba(${rgb},0.11) 0%, rgba(14,8,11,0.92) 55%, rgba(14,8,11,0.98) 100%)`,
+              : `linear-gradient(145deg, rgba(${rgb},0.11) 0%, rgba(var(--bg-rgb),0.92) 55%, rgba(var(--bg-rgb),0.98) 100%)`,
             borderWidth: '1px 1px 1px 4px',
             borderStyle: 'solid',
             borderColor: isPaper
               ? `var(--color-hairline) var(--color-hairline) var(--color-hairline) ${color}`
               : `rgba(${rgb},0.18) rgba(${rgb},0.18) rgba(${rgb},0.18) ${color}`,
             boxShadow: isPaper
-              ? '0 2px 6px rgba(36,31,22,0.08), 0 24px 48px rgba(36,31,22,0.10)'
+              ? '0 2px 6px rgba(var(--ink-rgb),0.08), 0 24px 48px rgba(var(--ink-rgb),0.10)'
               : `0 40px 100px rgba(0,0,0,0.65), 0 0 0 1px rgba(${rgb},0.1), inset 0 1px 0 rgba(${rgb},0.15), 0 0 80px rgba(${rgb},0.07)`,
           }}
         >
+          <CardDecor accent={color} accentRgb={rgb} />
           {/* Top light streak — glossy glass highlight, noir only */}
           {!isPaper && (
             <div
@@ -680,7 +673,7 @@ function OracleCard({
                 className="absolute right-6 top-1/2 -translate-y-1/2 font-serif italic pointer-events-none select-none leading-none"
                 style={{
                   fontSize: 'clamp(100px, 18vw, 160px)',
-                  color: isPaper ? 'rgba(36,31,22,0.05)' : `rgba(${rgb},0.06)`,
+                  color: isPaper ? 'rgba(var(--ink-rgb),0.05)' : `rgba(${rgb},0.06)`,
                   fontWeight: 600,
                   lineHeight: 1,
                   userSelect: 'none',
@@ -697,20 +690,9 @@ function OracleCard({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="flex flex-col items-center gap-4"
+                  className="flex flex-col items-center"
                 >
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ repeat: Infinity, duration: 2, ease: 'linear' }}
-                  >
-                    <Sparkles size={32} style={{ color: `rgba(${rgb},0.6)` }} />
-                  </motion.div>
-                  <span
-                    className="font-serif italic text-lg"
-                    style={{ color: isPaper ? 'var(--color-ink-faint)' : 'rgba(240,230,222,0.45)' }}
-                  >
-                    {t('home.loading')}
-                  </span>
+                  <ThemeLoader label={t('home.loading')} />
                 </motion.div>
               ) : isCompleted ? (
                 <motion.div
@@ -726,8 +708,8 @@ function OracleCard({
                     transition={{ type: 'spring', bounce: 0.5, delay: 0.1 }}
                     className="flex justify-center gap-3 mb-2"
                   >
-                    <Heart size={40} fill="currentColor" style={{ color: roseColor, filter: isPaper ? 'none' : 'drop-shadow(0 0 16px rgba(224,122,110,0.7))' }} />
-                    <Stars size={40} style={{ color: goldColor, filter: isPaper ? 'none' : 'drop-shadow(0 0 16px rgba(201,169,110,0.7))' }} />
+                    <Heart size={40} fill="currentColor" style={{ color: roseColor, filter: isPaper ? 'none' : 'drop-shadow(0 0 16px rgba(var(--accent2-rgb),0.7))' }} />
+                    <Stars size={40} style={{ color: goldColor, filter: isPaper ? 'none' : 'drop-shadow(0 0 16px rgba(var(--accent-rgb),0.7))' }} />
                   </motion.div>
 
                   <h3
@@ -796,6 +778,7 @@ function OracleCard({
                     className="font-serif italic leading-snug"
                     style={{
                       fontSize: 'clamp(1.35rem, 3.5vw, 2.1rem)',
+                      fontFamily: 'var(--font-display)',
                       fontWeight: 600,
                       color: textPrimary,
                       textShadow: isPaper ? 'none' : '0 2px 28px rgba(0,0,0,0.55)',
@@ -838,11 +821,11 @@ function OracleCard({
                           background: color,
                           color: '#fffdf7',
                           border: `1px solid ${color}`,
-                          boxShadow: '0 1px 2px rgba(36,31,22,0.08), 0 8px 18px rgba(36,31,22,0.10)',
+                          boxShadow: '0 1px 2px rgba(var(--ink-rgb),0.08), 0 8px 18px rgba(var(--ink-rgb),0.10)',
                         }
                       : {
                           background: `linear-gradient(135deg, ${color}, rgba(${rgb},0.65))`,
-                          color: '#0e080b',
+                          color: 'var(--color-bg)',
                           boxShadow: `0 8px 28px rgba(${rgb},0.35)`,
                         }
                   }
@@ -858,7 +841,7 @@ function OracleCard({
                   style={
                     isPaper
                       ? { background: 'transparent', border: '1px solid var(--color-hairline)', color: 'var(--color-ink-soft)' }
-                      : { background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(240,230,222,0.7)' }
+                      : { background: 'rgba(var(--glass-rgb),0.05)', border: '1px solid rgba(var(--glass-rgb),0.1)', color: 'rgba(var(--ink-rgb),0.7)' }
                   }
                 >
                   {t('home.changeMode')}
@@ -891,9 +874,9 @@ function OracleCard({
                   <button
                     onClick={onChangeMode}
                     className="text-[10px] uppercase tracking-[0.2em] font-medium transition-colors"
-                    style={{ color: isPaper ? 'var(--color-ink-faint)' : 'rgba(240,230,222,0.35)' }}
-                    onMouseEnter={e => (e.currentTarget.style.color = isPaper ? 'var(--color-ink)' : 'rgba(240,230,222,0.75)')}
-                    onMouseLeave={e => (e.currentTarget.style.color = isPaper ? 'var(--color-ink-faint)' : 'rgba(240,230,222,0.35)')}
+                    style={{ color: isPaper ? 'var(--color-ink-faint)' : 'rgba(var(--ink-rgb),0.35)' }}
+                    onMouseEnter={e => (e.currentTarget.style.color = isPaper ? 'var(--color-ink)' : 'rgba(var(--ink-rgb),0.75)')}
+                    onMouseLeave={e => (e.currentTarget.style.color = isPaper ? 'var(--color-ink-faint)' : 'rgba(var(--ink-rgb),0.35)')}
                   >
                     {t('home.changeModeBack')}
                   </button>
@@ -913,12 +896,12 @@ function OracleCard({
                       ? {
                           background: color,
                           color: '#fffdf7',
-                          boxShadow: '0 1px 2px rgba(36,31,22,0.08), 0 10px 22px rgba(36,31,22,0.12)',
+                          boxShadow: '0 1px 2px rgba(var(--ink-rgb),0.08), 0 10px 22px rgba(var(--ink-rgb),0.12)',
                         }
                       : {
                           background: `linear-gradient(135deg, ${color} 0%, rgba(${rgb},0.72) 100%)`,
-                          color: '#140a0e',
-                          boxShadow: `0 10px 32px rgba(${rgb},0.35), inset 0 1px 0 rgba(255,255,255,0.25)`,
+                          color: 'var(--color-bg)',
+                          boxShadow: `0 10px 32px rgba(${rgb},0.35), inset 0 1px 0 rgba(var(--glass-rgb),0.25)`,
                         }
                   }
                 >
@@ -934,7 +917,7 @@ function OracleCard({
                   {!isPaper && (
                     <div
                       className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                      style={{ background: 'rgba(255,255,255,0.14)' }}
+                      style={{ background: 'rgba(var(--glass-rgb),0.14)' }}
                     />
                   )}
                 </motion.button>
@@ -946,10 +929,10 @@ function OracleCard({
                   style={
                     isPaper
                       ? { background: 'transparent', border: '1px solid var(--color-hairline)', color: 'var(--color-ink-soft)' }
-                      : { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: 'rgba(240,230,222,0.55)' }
+                      : { background: 'rgba(var(--glass-rgb),0.04)', border: '1px solid rgba(var(--glass-rgb),0.08)', color: 'rgba(var(--ink-rgb),0.55)' }
                   }
-                  onMouseEnter={e => (e.currentTarget.style.color = isPaper ? 'var(--color-ink)' : 'rgba(240,230,222,0.9)')}
-                  onMouseLeave={e => (e.currentTarget.style.color = isPaper ? 'var(--color-ink-soft)' : 'rgba(240,230,222,0.55)')}
+                  onMouseEnter={e => (e.currentTarget.style.color = isPaper ? 'var(--color-ink)' : 'rgba(var(--ink-rgb),0.9)')}
+                  onMouseLeave={e => (e.currentTarget.style.color = isPaper ? 'var(--color-ink-soft)' : 'rgba(var(--ink-rgb),0.55)')}
                 >
                   {t('home.modesBack')}
                 </motion.button>
@@ -1000,7 +983,7 @@ export default function Play() {
   }, [mode, activeCfg]);
 
   const renderFormattedText = (text: string, type: Mode) => {
-    const color = modeConfigs.find(c => c.key === type)?.color ?? '#c9a96e';
+    const color = modeConfigs.find(c => c.key === type)?.color ?? 'var(--color-brand-gold)';
     const parts = text.split(/(\*.*?\*)/g);
     return parts.map((part, index) => {
       if (part.startsWith('*') && part.endsWith('*')) {
