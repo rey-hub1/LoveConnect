@@ -71,7 +71,7 @@ export const translations = {
   'ending.casual.title': { en: 'Up for another hour?', id: 'Masih pengin nambah sejam?' },
   'ending.casual.detail': {
     en: 'If you both liked one of the date ideas, pick a day to try it.',
-    id: 'Kalau ada ide kencan yang tadi kalian sama-sama suka, coba tentuin harinya.',
+    id: 'Kalau tadi ada ide jalan berdua yang kalian sama-sama suka, coba tentuin harinya.',
   },
   'ending.teman.title': { en: 'Your answers can be different.', id: 'Jawaban kalian boleh beda.' },
   'ending.teman.detail': {
@@ -122,7 +122,7 @@ export const translations = {
   'mode.casual.tagline': { en: 'Getting to know you', id: 'Buat yang baru kenal' },
   'mode.casual.desc': {
     en: 'First impressions, little green flags, and dates you might actually go on.',
-    id: 'Kesan pertama, green flag kecil, dan ide kencan yang bisa langsung dicoba.',
+    id: 'Kesan pertama, green flag kecil, dan ide buat jalan berdua.',
   },
 
   'mode.teman.label': { en: 'More Than Friends?', id: 'Teman' },
@@ -190,7 +190,7 @@ export const translations = {
   'about.s1Title': { en: 'What is in it', id: 'Isinya' },
   'about.s1': {
     en: '{n} questions in each language across {modes} modes, from first dates and undefined relationships to long relationships and parting ways. There are also stacks for friends and family. Within one round, no question comes up twice unless you go back.',
-    id: '{n} pertanyaan per bahasa dalam {modes} mode: dari kencan pertama dan HTS sampai hubungan lama dan obrolan sebelum berpisah. Ada juga tumpukan buat teman dan keluarga. Dalam satu putaran, kartu nggak muncul dua kali kecuali kamu mundur.',
+    id: '{n} pertanyaan per bahasa dalam {modes} mode: dari pertama kali jalan berdua dan HTS sampai hubungan lama dan obrolan sebelum berpisah. Ada juga tumpukan buat teman dan keluarga. Dalam satu putaran, kartu nggak muncul dua kali kecuali kamu mundur.',
   },
   'about.s2Title': { en: 'How to use it', id: 'Cara pakainya' },
   'about.s2': {
@@ -234,7 +234,7 @@ export const translations = {
   },
   'faq.a3': {
     en: 'Fall in Love is for getting to know each other: first impressions, flirting, and date ideas. Deep Talk is for couples who already know each other and want to talk about trust, boundaries, and asking for support.',
-    id: 'Jatuh Cinta buat kenalan: kesan pertama, flirting, dan ide kencan. Obrolan Dalam buat pasangan yang udah saling kenal dan mau bahas kepercayaan, batas pribadi, dan cara minta dukungan.',
+    id: 'Jatuh Cinta buat kenalan: kesan pertama, flirting, dan ide buat jalan berdua. Obrolan Dalam buat pasangan yang udah saling kenal dan mau bahas kepercayaan, batas pribadi, dan cara minta dukungan.',
   },
   'faq.q4': { en: 'How does Versus Mode work?', id: 'Bagaimana cara kerja Mode Versus?' },
   'faq.a4': {

@@ -9,7 +9,7 @@ export const temanQuestions = bilingualPool([
   // Pembuka: kebiasaan dan momen kecil
   ["What *routine* did we fall into without ever planning it?", "Hal kecil apa yang sekarang *sering kita lakuin bareng*, padahal awalnya nggak direncanain?"],
   ["What kind of *message* from me makes you grin at your phone?", "*Chat* kayak apa dariku yang suka bikin kamu senyum sendiri lihat layar?"],
-  ["Has there been a moment when going out together *felt like a date* to you?", "Pernah nggak pas kita pergi bareng, kamu ngerasa ini *kayak kencan*?"],
+  ["Have you ever felt like we were *a couple* while we were out together?", "Pernah nggak pas kita jalan berdua, kamu ngerasa kita *kayak orang pacaran*?"],
   ["What do you *look forward to* when we're about to see each other?", "Kalau mau ketemu aku, bagian apa yang biasanya kamu *tunggu-tunggu*?"],
 
   // Batas dan hal yang belum pernah disepakati

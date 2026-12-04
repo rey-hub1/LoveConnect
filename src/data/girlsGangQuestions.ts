@@ -22,7 +22,7 @@ export const girlsGangQuestions = bilingualPool([
   ["What would you rather people ask about your life instead of '*When are you getting married?*'?", "Selain '*kapan nikah?*', apa yang sebenernya pengin lo ditanya soal hidup lo?"],
 
   // Saling jaga pas lagi jalan
-  ["What detail from a date did everyone in the group chat *read differently*?", "Detail kencan apa yang *ditangkap beda-beda* sama anak-anak di grup?"],
+  ["When you told the group chat about going out with your crush, what part did everyone *read differently*?", "Pas kamu cerita di grup habis jalan sama gebetan, bagian mana yang *ditangkep beda-beda* sama anak-anak?"],
   ["What's a line a friend could use to help you leave an *awkward situation*?", "Kalimat apa yang bisa dipakai temen buat bantu lo cabut dari situasi yang *bikin nggak nyaman*?"],
   ["What makes you feel *safe getting home* after a night out?", "Habis keluar malam, hal apa yang bikin perjalanan *pulang* terasa lebih aman buat lo?"],
 
