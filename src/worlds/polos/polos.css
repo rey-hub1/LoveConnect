@@ -1,0 +1,616 @@
+/* ─────────────────────────────────────────────
+   Polos — plain. Type on paper and nothing else.
+   No hue at all: emphasis is weight, size and one underline.
+   Follows the system light or dark setting.
+───────────────────────────────────────────── */
+
+:root {
+  color-scheme: light dark;
+  background: #f1f2ef;
+  scrollbar-color: #111211 #f1f2ef;
+}
+::selection {
+  background: #111211;
+  color: #f1f2ef;
+}
+
+.w-polos {
+  --dasar: #f1f2ef;
+  --tinta: #111211;
+  --redup: #585b56;
+  --garis: #c4c7c0;
+  --tepi: clamp(18px, 4.2vw, 64px);
+
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--tepi);
+  background: var(--dasar);
+  color: var(--tinta);
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  accent-color: var(--tinta);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    background: #101110;
+    scrollbar-color: #eceee9 #101110;
+  }
+  ::selection {
+    background: #eceee9;
+    color: #101110;
+  }
+  .w-polos {
+    --dasar: #101110;
+    --tinta: #eceee9;
+    --redup: #a3a79f;
+    --garis: #383b36;
+  }
+}
+
+.w-polos :focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ── Top and bottom ── */
+.po-atas,
+.po-bawah {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 18px 0;
+  font-size: 0.97rem;
+  font-weight: 600;
+}
+.po-atas {
+  border-bottom: 1px solid var(--garis);
+}
+.po-bawah {
+  border-top: 1px solid var(--garis);
+  color: var(--redup);
+}
+.po-merek {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.is-home .po-merek {
+  visibility: hidden;
+}
+.w-polos .sw,
+.w-polos .tautan {
+  display: flex;
+  gap: 4px 16px;
+}
+.w-polos .sw button,
+.w-polos .tautan a {
+  padding: 4px 0;
+  color: var(--redup);
+  text-decoration: underline transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.36em;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+.w-polos .sw button:hover,
+.w-polos .tautan a:hover {
+  color: var(--tinta);
+}
+.w-polos .sw button[aria-pressed='true'],
+.w-polos .tautan a[aria-current='page'] {
+  color: var(--tinta);
+  text-decoration-color: var(--tinta);
+}
+
+.po-isi {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Shared bits ── */
+.po-q {
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  animation: po-muncul 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.po-q mark {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 0.085em;
+  text-underline-offset: 0.14em;
+}
+.po-muncul {
+  animation: po-muncul 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.po-muncul .po-q {
+  animation: none;
+}
+@keyframes po-muncul {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .po-q,
+  .po-muncul {
+    animation: none;
+  }
+}
+.po-tombol {
+  display: inline-block;
+  padding: 16px 24px;
+  background: var(--tinta);
+  color: var(--dasar);
+  border-radius: 12px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s;
+}
+.po-tombol:hover {
+  opacity: 0.84;
+}
+.po-tombol:active {
+  transform: scale(0.98);
+}
+.po-teks {
+  padding: 8px 2px;
+  font-size: 1.06rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--garis);
+  transition: text-decoration-color 0.15s;
+}
+.po-teks:hover {
+  text-decoration-color: var(--tinta);
+}
+
+/* ── Home ── */
+.po-rumah {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 104px);
+  align-items: start;
+  padding: clamp(28px, 4.4vw, 68px) 0 clamp(32px, 4vw, 56px);
+}
+.po-kiri {
+  position: sticky;
+  top: clamp(20px, 3vw, 40px);
+}
+.po-judul img {
+  display: block;
+  width: min(100%, 425px);
+  height: auto;
+}
+.po-semboyan {
+  max-width: 30ch;
+  margin-top: clamp(16px, 2vw, 26px);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--redup);
+}
+.po-contoh {
+  margin-top: clamp(32px, 5vw, 76px);
+  padding-top: 22px;
+  border-top: 2px solid var(--tinta);
+}
+.po-contoh .po-q {
+  max-width: 24ch;
+  min-height: 3.5em;
+}
+.po-asal {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 0.97rem;
+  font-weight: 500;
+  color: var(--redup);
+  font-variant-numeric: tabular-nums;
+}
+.po-contoh-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: 22px;
+}
+.po-lanjut-rumah .po-q {
+  min-height: 0;
+}
+.po-lanjut-rumah .po-asal {
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.po-lanjut-rumah .po-asal strong {
+  color: var(--tinta);
+  font-weight: 700;
+}
+.po-daftar {
+  border-top: 2px solid var(--tinta);
+}
+.po-baris {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 20px;
+  padding: clamp(14px, 1.5vw, 20px) 0 clamp(14px, 1.5vw, 19px);
+  border-bottom: 1px solid var(--garis);
+  transition: padding 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, color 0.2s;
+}
+.po-baris-nama {
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.po-baris-jml {
+  font-size: 1.06rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--redup);
+  transition: color 0.2s;
+}
+.po-baris-ket {
+  grid-column: 1 / -1;
+  max-width: 52ch;
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--redup);
+  transition: color 0.2s;
+}
+@media (hover: hover) {
+  .po-baris:hover {
+    padding-inline: 16px;
+    background: var(--tinta);
+    color: var(--dasar);
+  }
+  .po-baris:hover .po-baris-jml,
+  .po-baris:hover .po-baris-ket {
+    color: inherit;
+  }
+}
+
+/* ── Play ── */
+.po-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  padding: clamp(20px, 3vw, 40px) 0 clamp(22px, 3vw, 40px);
+}
+.po-kepala {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+}
+.po-kepala h1 {
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.po-hitung {
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--redup);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.po-hitung b {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
+  font-weight: 800;
+  color: var(--tinta);
+}
+.po-garis {
+  height: 2px;
+  margin-top: 12px;
+  background: var(--garis);
+}
+.po-garis i {
+  display: block;
+  height: 100%;
+  background: var(--tinta);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.po-panggung {
+  display: grid;
+  align-content: center;
+  min-height: clamp(260px, 44svh, 520px);
+  padding: clamp(24px, 4vw, 56px) 0;
+}
+.po-panggung h2[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+.po-q.besar {
+  max-width: 21ch;
+  font-size: clamp(2rem, 4.8vw, 4.3rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+.po-catatan {
+  margin-top: clamp(16px, 2vw, 26px);
+  font-size: 1.06rem;
+  font-weight: 500;
+  color: var(--redup);
+}
+.po-habis-kata {
+  max-width: 34ch;
+  margin-top: clamp(16px, 2vw, 26px);
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.po-kesan {
+  max-width: 44ch;
+  margin-top: clamp(20px, 3vw, 36px);
+  padding-top: 12px;
+  border-top: 1px solid var(--garis);
+  color: var(--redup);
+}
+.po-kesan a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--tinta);
+}
+.po-kesan a svg {
+  flex-shrink: 0;
+}
+.po-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+}
+.po-aksi-lain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+}
+.po-aksi-lain .po-teks {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.po-tombol-sekunder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--redup);
+  border-radius: 12px;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.po-tombol-sekunder:focus-visible {
+  border-radius: 12px;
+}
+.po-tombol-sekunder:not(:disabled):hover {
+  border-color: var(--tinta);
+  background: color-mix(in srgb, var(--tinta) 7%, var(--dasar));
+}
+.po-tombol-sekunder:not(:disabled):active {
+  background: color-mix(in srgb, var(--tinta) 14%, var(--dasar));
+}
+.po-tombol-sekunder:disabled {
+  border-color: var(--garis);
+  color: var(--redup);
+  cursor: default;
+}
+.po-tombol.besar {
+  min-width: min(100%, 300px);
+  padding: 22px 28px;
+  font-size: 1.3rem;
+}
+.po-suara {
+  display: flex;
+  gap: 12px;
+  flex: 1 1 420px;
+  max-width: 560px;
+}
+.po-pilih {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 20px 22px;
+  border: 2px solid var(--tinta);
+  border-radius: 12px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  transition: background-color 0.15s, color 0.15s, transform 0.12s;
+}
+.po-pilih b {
+  min-width: 2ch;
+  text-align: right;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.po-pilih:not(:disabled):hover {
+  background: var(--tinta);
+  color: var(--dasar);
+}
+.po-pilih:not(:disabled):active {
+  transform: scale(0.98);
+}
+.po-pilih:disabled {
+  cursor: default;
+  border-color: var(--garis);
+}
+
+/* ── Text pages ── */
+.w-polos .doc {
+  width: min(100%, 760px);
+  padding: clamp(28px, 5vw, 76px) 0 clamp(32px, 4vw, 60px);
+}
+.w-polos .doc-judul {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.w-polos .doc-lead {
+  max-width: 56ch;
+  margin-top: clamp(16px, 2vw, 24px);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--redup);
+}
+.w-polos .doc-isi {
+  margin-top: clamp(28px, 4vw, 52px);
+  border-top: 2px solid var(--tinta);
+}
+.w-polos .doc-bagian {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--garis);
+}
+.w-polos .doc h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.w-polos .doc-bagian p {
+  max-width: 65ch;
+  margin-top: 8px;
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+.w-polos .doc-kelompok {
+  padding-top: 26px;
+}
+.w-polos .doc-kelompok h2 {
+  padding-bottom: 12px;
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--redup);
+  border-bottom: 1px solid var(--garis);
+}
+.w-polos .doc-tanya {
+  border-bottom: 1px solid var(--garis);
+}
+.w-polos .doc-tanya summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+}
+.w-polos .doc-tanya h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.w-polos .doc-tanya p {
+  max-width: 65ch;
+  padding-bottom: 20px;
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+.w-polos .doc-tanda {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.w-polos .doc-tanda::before,
+.w-polos .doc-tanda::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0;
+  background: currentColor;
+  transition: transform 0.2s;
+}
+.w-polos .doc-tanda::after {
+  transform: rotate(90deg);
+}
+.w-polos details[open] .doc-tanda::after {
+  transform: rotate(0deg);
+}
+.w-polos .doc-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 24px;
+  font-size: 1.06rem;
+  font-weight: 600;
+}
+.w-polos .doc-tombol {
+  display: inline-block;
+  padding: 16px 24px;
+  background: var(--tinta);
+  color: var(--dasar);
+  border-radius: 12px;
+  font-weight: 700;
+  line-height: 1;
+  transition: opacity 0.15s;
+}
+.w-polos .doc-tombol:hover {
+  opacity: 0.84;
+}
+
+@media (max-width: 899px) {
+  .po-rumah {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .po-kiri {
+    position: static;
+  }
+}
+@media (max-width: 599px) {
+  .po-atas {
+    justify-content: center;
+  }
+  .is-home .po-merek {
+    display: none;
+  }
+  .po-aksi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .po-aksi .po-tombol.besar,
+  .po-suara {
+    width: 100%;
+    max-width: none;
+  }
+  .po-suara {
+    flex: none;
+  }
+  .po-pilih {
+    gap: 8px;
+    padding-inline: clamp(12px, 4vw, 22px);
+  }
+}

@@ -20,17 +20,19 @@ function detectInitialLanguage(): Language {
   return navigator.language?.toLowerCase().startsWith('id') ? 'id' : 'en';
 }
 
+type Vars = Record<string, string | number>;
+
 interface LanguageContextValue {
   language: Language;
   setLanguage: (lang: Language) => void;
-  toggleLanguage: () => void;
-  t: (key: TranslationKey) => string;
+  /** Looks up a string; `{name}` placeholders are filled from `vars`. */
+  t: (key: TranslationKey, vars?: Vars) => string;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(detectInitialLanguage);
+  const [language, setLanguage] = useState<Language>(detectInitialLanguage);
 
   useEffect(() => {
     try {
@@ -41,14 +43,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = language;
   }, [language]);
 
-  const setLanguage = (lang: Language) => setLanguageState(lang);
-  const toggleLanguage = () => setLanguageState(prev => (prev === 'en' ? 'id' : 'en'));
-
-  const t = useMemo(() => {
-    return (key: TranslationKey): string => translations[key]?.[language] ?? translations[key]?.en ?? key;
+  const value = useMemo(() => {
+    const t = (key: TranslationKey, vars?: Vars): string => {
+      const text: string = translations[key]?.[language] ?? translations[key]?.en ?? key;
+      return vars ? text.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? '')) : text;
+    };
+    return { language, setLanguage, t };
   }, [language]);
-
-  const value = useMemo(() => ({ language, setLanguage, toggleLanguage, t }), [language]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

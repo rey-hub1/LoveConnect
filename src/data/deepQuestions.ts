@@ -3,69 +3,27 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export const deepQuestions = {
-  en: [
-    "What is the happiest *moment* in your life that you've never told me about?",
-    "If you could change one big *decision* in your life, what would it be?",
-    "What is your biggest *fear* that you rarely admit to yourself?",
-    "How do you know when you're truly *falling* in love?",
-    "What do you need most from me that you've never *said*?",
-    "If your life were made into a film, which scene would you most want people to *understand*?",
-    "What do you see as your greatest weakness that I actually see as your *strength*?",
-    "What kind of moment makes you feel the most *loved*?",
-    "What is a dream you've been *holding* onto but are afraid to chase?",
-    "How do you cope with *loneliness*, even when surrounded by people?",
-    "What are you most *proud* of about yourself?",
-    "What version of yourself do you wish the world could *see*?",
-    "If you could talk to your younger self, what would you *tell* them?",
-    "What worries you most about our *future* together?",
-    "When was the last time you *cried*, and what triggered it?",
-    "What is the one *value* in life that matters most to you and why?",
-    "What part of your *childhood* still shapes who you are today?",
-    "What makes you feel the most safe and *secure* in a relationship?",
-    "If everything material disappeared tomorrow, what would you *miss* the most?",
-    "What is something about yourself you wish I understood more *deeply*?",
-    "What makes you feel like you're not *enough*?",
-    "If we're still together in 30 years, what do you hope we will have *built* together?",
-    "What is your favorite way to show *love* to someone you care about?",
-    "What is something about yourself that still feels like a *mystery* to you?",
-    "Who has had the greatest *influence* on your life, and why?",
-    "What kind of conflict do you find hardest to *navigate* in a relationship?",
-    "What is the one thing in life you are most afraid of *losing*?",
-    "When you're at your lowest, what do you need most from the people *closest* to you?",
-    "What is one thing you wish you could change about the way you *love*?",
-    "If you could leave one life *lesson* for the next generation, what would it be?",
-  ],
-  id: [
-    "Apa *momen* paling bahagia dalam hidupmu yang belum pernah kamu ceritakan ke aku?",
-    "Kalau kamu bisa mengubah satu *keputusan* besar dalam hidupmu, apa itu?",
-    "Apa *ketakutan* terbesarmu yang jarang kamu akui bahkan pada dirimu sendiri?",
-    "Bagaimana kamu tahu kalau kamu benar-benar sedang *jatuh* cinta?",
-    "Apa yang paling kamu butuhkan dariku tapi belum pernah kamu *katakan*?",
-    "Kalau hidupmu dijadikan film, adegan mana yang paling ingin kamu buat orang-orang *pahami*?",
-    "Apa yang kamu anggap sebagai kelemahan terbesarmu, padahal menurutku itu sebenarnya *kekuatanmu*?",
-    "Momen seperti apa yang membuatmu merasa paling *dicintai*?",
-    "Apa mimpi yang selama ini kamu *pegang* erat-erat tapi takut untuk kamu kejar?",
-    "Bagaimana kamu menghadapi *kesepian*, bahkan saat dikelilingi banyak orang?",
-    "Apa yang paling membuatmu merasa *bangga* pada dirimu sendiri?",
-    "Versi dirimu yang seperti apa yang kamu harap bisa *dilihat* dunia?",
-    "Kalau kamu bisa berbicara dengan dirimu yang lebih muda, apa yang akan kamu *katakan* padanya?",
-    "Apa yang paling kamu khawatirkan tentang *masa depan* kita bersama?",
-    "Kapan terakhir kali kamu *menangis*, dan apa yang memicunya?",
-    "Apa satu *nilai* hidup yang paling berarti bagimu, dan kenapa?",
-    "Bagian mana dari *masa kecilmu* yang masih membentuk dirimu sekarang?",
-    "Apa yang membuatmu merasa paling aman dan *terlindungi* dalam sebuah hubungan?",
-    "Kalau semua hal materi menghilang besok, apa yang paling kamu *rindukan*?",
-    "Apa satu hal tentang dirimu yang kamu harap aku pahami lebih *dalam*?",
-    "Apa yang membuatmu merasa tidak *cukup*?",
-    "Kalau kita masih bersama 30 tahun lagi, apa yang kamu harap sudah kita *bangun* bersama?",
-    "Apa cara favoritmu untuk menunjukkan *cinta* pada seseorang yang kamu sayangi?",
-    "Apa satu hal tentang dirimu yang masih terasa seperti *misteri* bagimu sendiri?",
-    "Siapa yang paling besar *pengaruhnya* dalam hidupmu, dan kenapa?",
-    "Konflik seperti apa yang paling sulit kamu *hadapi* dalam sebuah hubungan?",
-    "Apa satu hal dalam hidup ini yang paling kamu takutkan untuk *kehilangan*?",
-    "Saat kamu berada di titik terendah, apa yang paling kamu butuhkan dari orang-orang yang paling *dekat* denganmu?",
-    "Apa satu hal yang ingin kamu ubah dari caramu *mencintai*?",
-    "Kalau kamu bisa mewariskan satu *pelajaran* hidup untuk generasi selanjutnya, apa itu?",
-  ],
-};
+import { bilingualPool } from './bilingualPool';
+
+export const deepQuestions = bilingualPool([
+  // Pembuka: mulai dari pengalaman bareng
+  ["When did I keep a *small promise* that meant more to you than I realized?", "Kapan aku nepatin *janji kecil* yang ternyata lebih berarti buatmu dari yang aku kira?"],
+  ["When did I *stick up for you* when someone got the wrong idea about you?", "Kapan aku pernah *belain kamu* waktu orang lain salah paham soal kamu?"],
+  ["Which *memory* would we tell differently if we each told our side?", "*Kenangan* mana yang bakal kedengeran beda kalau kita masing-masing cerita dari sisi sendiri?"],
+  ["What did we get through together that changed what you *expect* from us?", "Hal apa yang pernah kita lewatin bareng dan mengubah *harapanmu* soal hubungan ini?"],
+
+  // Belajar saling dengerin
+  ["When you're telling me about a bad day, what tells you I'm really *listening*?", "Pas kamu cerita soal hari yang kacau, dari mana kamu tahu aku beneran *dengerin*?"],
+  ["Which feeling are you likely to *joke about* before you say it plainly?", "Perasaan apa yang biasanya kamu jadiin *bahan bercanda* dulu sebelum berani ngomong terus terang?"],
+  ["When has trying to *keep the peace* made it harder for you to tell me what you wanted?", "Kapan usaha buat *jaga suasana* malah bikin kamu susah bilang maunya apa ke aku?"],
+  ["What would make it easier to ask for *reassurance* when you're doubting us?", "Kalau lagi ragu soal hubungan kita, apa yang bikin kamu lebih gampang bilang kalau kamu *butuh diyakinin*?"],
+
+  // Batas pribadi & ruang untuk berubah
+  ["What does *privacy* mean to you when it comes to each other's phones?", "Menurutmu, batas *privasi* soal HP masing-masing ada di mana?"],
+  ["When do you feel like I'm reacting to who you *used to be* rather than who you are now?", "Kapan rasanya aku masih ngadepin kamu kayak *versi kamu yang dulu*, padahal kamu udah berubah?"],
+  ["What would help us talk when the same news is good for one of us and *hard for the other*?", "Kalau satu kabar bikin salah satu dari kita senang tapi *berat buat yang lain*, enaknya kita ngobrol gimana?"],
+  ["Which *decision* would you want my support on even if I didn't make the same choice?", "Untuk *keputusan* apa kamu pengin aku tetap dukung, meski aku sendiri belum tentu milih itu?"],
+
+  // Penutup: kasih ruang buat gantian nanya
+  ["After this conversation, what would you still like to *ask me back*?", "Setelah obrolan ini, apa yang masih pengin kamu *tanyain balik* ke aku?"],
+]);

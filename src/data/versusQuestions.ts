@@ -3,78 +3,37 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export interface VersusQuestion {
+import { bilingualPool } from './bilingualPool';
+
+interface VersusQuestion {
   text: string;
   isNegative: boolean;
 }
 
-export const versusQuestions = {
-  en: [
-    { text: "Who is more *caring*?", isNegative: false },
-    { text: "Who gets *angry* more easily?", isNegative: true },
-    { text: "Who is more *adventurous*?", isNegative: false },
-    { text: "Who *overthinks* more?", isNegative: true },
-    { text: "Who is more *affectionate*?", isNegative: false },
-    { text: "Who is more *dramatic*?", isNegative: true },
-    { text: "Who is better at *listening*?", isNegative: false },
-    { text: "Who is more *clingy*?", isNegative: true },
-    { text: "Who is better at *planning*?", isNegative: false },
-    { text: "Who *complains* more?", isNegative: true },
-    { text: "Who is more *creative*?", isNegative: false },
-    { text: "Who is more *manipulative*?", isNegative: true },
-    { text: "Who is more *insecure*?", isNegative: true },
-    { text: "Who is better at *handling* pressure?", isNegative: false },
-    { text: "Who *spends* money more recklessly?", isNegative: true },
-    { text: "Who is more *empathetic*?", isNegative: false },
-    { text: "Who *holds* grudges longer?", isNegative: true },
-    { text: "Who is better at *giving* advice?", isNegative: false },
-    { text: "Who is more *selfish*?", isNegative: true },
-    { text: "Who is more *disciplined*?", isNegative: false },
-    { text: "Who *interrupts* the other more?", isNegative: true },
-    { text: "Who is more *optimistic*?", isNegative: false },
-    { text: "Who is more *possessive*?", isNegative: true },
-    { text: "Who is better at *expressing* feelings?", isNegative: false },
-    { text: "Who is more *lazy*?", isNegative: true },
-    { text: "Who is better at *resolving* conflict?", isNegative: false },
-    { text: "Who *nags* more?", isNegative: true },
-    { text: "Who is more *supportive*?", isNegative: false },
-    { text: "Who is quicker to *judge* others?", isNegative: true },
-    { text: "Who has more *exes*?", isNegative: true },
-    { text: "Who is more *flirty* with others?", isNegative: true },
-    { text: "Who is more *diligent*?", isNegative: false },
-  ] as VersusQuestion[],
-  id: [
-    { text: "Siapa yang lebih *perhatian*, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih gampang *marah*, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih *petualang*, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih sering *overthinking*, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih *penyayang*, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih *lebay*, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih jago *mendengarkan*, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih *lengket*, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih jago *merencanakan*, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih sering *mengeluh*, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih *kreatif*, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih *manipulatif*, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih *insecure*, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih jago *menghadapi* tekanan, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih *boros* dalam menghabiskan uang, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih *berempati*, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih lama *menyimpan* dendam, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih jago *memberi* saran, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih *egois*, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih *disiplin*, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih sering *memotong* omongan orang lain, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih *optimis*, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih *posesif*, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih jago *mengungkapkan* perasaan, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih *malas*, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih jago *menyelesaikan* konflik, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih sering *ngomel*, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih *suportif*, kamu atau dia?", isNegative: false },
-    { text: "Siapa yang lebih cepat *menilai* orang lain, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih banyak *mantan*, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih *genit* ke orang lain, kamu atau dia?", isNegative: true },
-    { text: "Siapa yang lebih *rajin*, kamu atau dia?", isNegative: false },
-  ] as VersusQuestion[],
-};
+function vote(en: string, id: string, isNegative = false): [VersusQuestion, VersusQuestion] {
+  return [{ text: en, isNegative }, { text: id, isNegative }];
+}
+
+export const versusQuestions = bilingualPool([
+  // Pembuka: kebiasaan ringan di rumah
+  vote("Who makes a decent meal out of whatever's *left in the fridge*?", "Siapa yang bisa bikin makanan enak dari *sisa isi kulkas*?"),
+  vote("Who leaves an *empty bottle* in the fridge?", "Siapa yang suka balikin *botol kosong* ke kulkas?", true),
+  vote("Who remembers to bring a *charger* for both of you?", "Siapa yang inget bawa *charger* buat berdua?"),
+  vote("Who starts another episode and then *falls asleep*?", "Siapa yang minta lanjut satu episode lagi, terus malah *ketiduran*?", true),
+
+  // Adu kompak pas jalan & main
+  vote("Who can *haggle* without making it awkward?", "Siapa yang jago *nawar* tanpa bikin suasana canggung?"),
+  vote("Who says '*I'm on my way*' while they're still at home?", "Siapa yang bilang '*udah otw*' padahal masih di rumah?", true),
+  vote("Who can *wrap a present* neatly with whatever paper you have at home?", "Siapa yang bisa *bungkus kado* dengan rapi pakai kertas seadanya di rumah?"),
+  vote("Who declares 'we'll fit' and then has to *repack the bag*?", "Siapa yang bilang 'muat kok', terus malah harus *bongkar tas* lagi?", true),
+  vote("Who can explain the *rules* of a new game in under a minute?", "Siapa yang bisa jelasin *aturan* game baru dalam waktu kurang dari semenit?"),
+  vote("Who forgets where they *parked* ten minutes ago?", "Siapa yang suka lupa tadi *parkir* di mana padahal baru sepuluh menit?", true),
+  vote("Who insists they know the *lyrics* and then makes up half the chorus?", "Siapa yang ngaku hafal *lirik*, tapi pas reff separuhnya ngarang?", true),
+  vote("Who gets the other person's *usual order* right without asking?", "Siapa yang hafal *pesanan langganan* pasangannya tanpa perlu nanya?"),
+  vote("Who takes a *warm-up round* way too seriously?", "Siapa yang kelewat serius padahal baru *ronde pemanasan*?", true),
+
+  // Penutup: perhatian & ketawa bareng
+  vote("Who remembers to ask how that *big appointment* went?", "Siapa yang inget nanya gimana hasil *janji penting* pasangannya?"),
+  vote("Who sees a *message*, replies in their head, and forgets to hit send?", "Siapa yang baca *chat*, balesnya di kepala, terus lupa bales beneran?", true),
+  vote("Who can make the other person *laugh* without saying a word?", "Siapa yang bisa bikin pasangannya *ketawa* tanpa ngomong sepatah kata pun?"),
+]);
