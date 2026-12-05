@@ -1,4 +1,5 @@
 import { countOf, isNegative, MODE_KEYS, poolOf, type Mode } from './modes';
+import { debateCards } from '../data/debateCards';
 
 export type Side = 'boy' | 'girl';
 
@@ -18,7 +19,7 @@ const VERSION = 1;
 const revisions = Object.fromEntries(MODE_KEYS.map(mode => {
   const en = poolOf(mode, 'en');
   const scoring = mode === 'versus' ? en.map((_, index) => isNegative(index)) : null;
-  const contents = JSON.stringify([en, poolOf(mode, 'id'), scoring]);
+  const contents = JSON.stringify(mode === 'debat' ? debateCards : [en, poolOf(mode, 'id'), scoring]);
   let hash = 2166136261;
   for (let i = 0; i < contents.length; i++) {
     hash = Math.imul(hash ^ contents.charCodeAt(i), 16777619);

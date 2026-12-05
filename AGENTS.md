@@ -24,6 +24,7 @@ There is no test runner. Verify UI changes by typechecking, building, and checki
 
 - Polos classes use the `po-` prefix and its CSS variables are named in Indonesian.
 - A new mode: add the data file, register it in `src/game/modes.ts`, and add `mode.<key>.*` and `ending.<key>.*` strings.
+- Debate cards live in `src/data/debateCards.ts`. Polos shows the thesis, both arguments, and a discussion prompt. The entire card contributes to the save revision.
 - Starting over returns to the first authored card. Previous question in Versus also undoes the reopened question's vote.
 - Progress has no explicit expiry. Saves stay in the browser and are tied to the deck version, so old positions and votes never attach to the wrong cards after an edit.
 - The first card alone does not count as resumable progress; returning to it clears that mode's save.

@@ -22,7 +22,8 @@ Hanya "truth", tidak ada "dare". Pertanyaannya ditulis dua bahasa dengan suara I
 
 ## Operating Context
 
-- Sembilan mode: Jatuh Cinta (`casual`), Teman (`teman`), Obrolan Dalam (`deep`), Mode Versus, Kehidupan Menikah, Sebelum "Kita" Jadi "Aku dan Kamu" Lagi (`parting`), Boys Gang, Girls Gang, dan Waktu Keluarga. Jumlah kartu dihitung dari data deck.
+- Sepuluh mode: Jatuh Cinta (`casual`), Teman (`teman`), Obrolan Dalam (`deep`), Mode Versus, Debat Santai (`debat`), Kehidupan Menikah, Sebelum "Kita" Jadi "Aku dan Kamu" Lagi (`parting`), Boys Gang, Girls Gang, dan Waktu Keluarga. Jumlah kartu dihitung dari data deck.
+- Debat Santai: tiap kartu memberi satu tesis, alasan dari dua sisi, dan pertanyaan buat ditanggapi bergantian. Mode ini memakai progres putaran biasa, tanpa vote atau skor.
 - Teman: deck hubungan tanpa status (HTS), dari kebiasaan kecil ke batas dan harapan. Tidak mengarahkan pemain untuk jadian. Kartunya hanya muncul setelah pemain memilih mode ini, bukan di contoh acak beranda.
 - Mode Versus: tiap pertanyaan di-vote ke Cowok atau Cewek; pertanyaan negatif mengurangi skor; di akhir ada pemenang atau seri. Saat mundur, vote pada pertanyaan yang dibuka kembali dibatalkan dan bisa diulang.
 - Sebelum "Kita" Jadi "Aku dan Kamu" Lagi: pertanyaan buat pasangan yang mempertimbangkan atau bersiap pisah, tanpa mengarahkan hasilnya. Kartu hanya muncul jika pemain memilih mode ini, bukan di contoh acak beranda.

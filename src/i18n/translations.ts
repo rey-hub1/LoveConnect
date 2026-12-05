@@ -68,6 +68,15 @@ export const translations = {
   'versus.girlWins': { en: 'Girl wins!', id: 'Cewek menang!' },
   'versus.tie': { en: "It's a tie!", id: 'Seri!' },
 
+  'debate.for': { en: 'Why agree', id: 'Alasan setuju' },
+  'debate.against': { en: 'Why disagree', id: 'Alasan nggak setuju' },
+  'debate.turns': {
+    en: 'Take turns sharing where you stand and why. Switch who goes first on each card.',
+    id: 'Gantian bilang kalian condong ke mana dan kenapa. Tiap kartu, tukar siapa yang mulai.',
+  },
+  'debate.next': { en: 'Next topic', id: 'Topik berikutnya' },
+  'debate.finish': { en: 'Finish', id: 'Selesai' },
+
   'ending.casual.title': { en: 'Up for another hour?', id: 'Masih pengin nambah sejam?' },
   'ending.casual.detail': {
     en: 'If you both liked one of the date ideas, pick a day to try it.',
@@ -86,6 +95,11 @@ export const translations = {
   'ending.versus.detail': {
     en: 'If you’d challenge any of the votes, now’s your chance to tell your side of the story.',
     id: 'Kalau ada vote yang pengin dibantah, sekarang waktunya cerita versi masing-masing.',
+  },
+  'ending.debat.title': { en: 'Did anything surprise you?', id: 'Ada pendapat temanmu yang bikin kaget?' },
+  'ending.debat.detail': {
+    en: 'Tell each other one thing you understand better after this conversation.',
+    id: 'Coba bilang satu hal yang sekarang lebih kamu pahami dari cara temanmu mikir.',
   },
   'ending.married.title': { en: 'Try one thing this week.', id: 'Coba satu hal minggu ini.' },
   'ending.married.detail': {
@@ -179,6 +193,13 @@ export const translations = {
   'mode.family.desc': {
     en: 'Dig up old photos, trade family stories, and ask who actually knows the recipe.',
     id: 'Buka foto lama, tukeran cerita lintas umur, dan cari tahu siapa yang hafal resep keluarga.',
+  },
+
+  'mode.debat.label': { en: 'Casual Debate', id: 'Debat Santai' },
+  'mode.debat.tagline': { en: 'Trade takes with a friend', id: 'Tukeran pendapat sama teman' },
+  'mode.debat.desc': {
+    en: 'Read a thesis and arguments from both sides, then take turns sharing your take.',
+    id: 'Baca satu tesis dan argumen dari dua sisi, lalu gantian kasih pendapat.',
   },
 
   'about.pageTitle': { en: 'About', id: 'Tentang' },

@@ -5,6 +5,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { LangSwitch, NavLinks } from '../../components/Controls';
 import { Marked } from '../../game/Marked';
 import { TOTAL_QUESTIONS, useModes } from '../../game/modes';
+import { debateCards } from '../../data/debateCards';
 import { readLatestUnfinishedRound } from '../../game/roundStorage';
 import { useSample } from '../../game/useSample';
 import { SITE } from '../../config/site';
@@ -89,10 +90,11 @@ function Home() {
 }
 
 function Play({ mode, deck, question }: PlayProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const end = useEnding(mode.key, deck);
   const versus = mode.key === 'versus';
   const parting = mode.key === 'parting';
+  const debate = mode.key === 'debat' ? debateCards[language][deck.index] : null;
   const endingHeading = useRef<HTMLHeadingElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const wasAwaitingResume = useRef(deck.awaitingResume);
@@ -135,6 +137,22 @@ function Play({ mode, deck, question }: PlayProps) {
               </a>
             </div>
           </div>
+        ) : debate ? (
+          <div key={deck.drawn} className="po-muncul po-debat">
+            <h2 className="po-q besar"><Marked text={debate.thesis} /></h2>
+            <dl className="po-argumen">
+              <div>
+                <dt>{t('debate.for')}</dt>
+                <dd>{debate.for}</dd>
+              </div>
+              <div>
+                <dt>{t('debate.against')}</dt>
+                <dd>{debate.against}</dd>
+              </div>
+            </dl>
+            <p className="po-tanggapan">{debate.prompt}</p>
+            {deck.drawn === 1 && <p className="po-catatan">{t('debate.turns')}</p>}
+          </div>
         ) : (
           <div key={deck.drawn} className="po-muncul">
             <p className="po-q besar"><Marked text={question} /></p>
@@ -160,7 +178,11 @@ function Play({ mode, deck, question }: PlayProps) {
           ? <button type="button" className="po-tombol besar" onClick={deck.resume}>{t('play.resume')}</button>
           : deck.done
           ? <button type="button" className="po-tombol besar" onClick={deck.reset}>{t('play.again')}</button>
-          : !versus && <button type="button" className="po-tombol besar" onClick={deck.next}>{t('play.next')}</button>}
+          : !versus && (
+            <button type="button" className="po-tombol besar" onClick={deck.next}>
+              {t(debate ? (shown === deck.total ? 'debate.finish' : 'debate.next') : 'play.next')}
+            </button>
+          )}
         <div className="po-aksi-lain">
           {deck.awaitingResume ? (
             <button type="button" className="po-tombol-sekunder" onClick={deck.reset}>{t('play.startNew')}</button>

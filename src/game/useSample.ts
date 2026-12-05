@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { MODE_KEYS, countOf, poolOf, type Mode } from './modes';
 
-// Keep conversations about undefined relationships and parting opt-in.
-const SAMPLE_MODES = MODE_KEYS.filter(mode => mode !== 'teman' && mode !== 'parting');
+// Debate theses need their arguments alongside them.
+const SAMPLE_MODES = MODE_KEYS.filter(mode => mode !== 'teman' && mode !== 'parting' && mode !== 'debat');
 
 interface Pick { mode: Mode; index: number; serial: number; }
 

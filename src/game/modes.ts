@@ -7,10 +7,11 @@ import { partingQuestions } from '../data/partingQuestions';
 import { boysGangQuestions } from '../data/boysGangQuestions';
 import { girlsGangQuestions } from '../data/girlsGangQuestions';
 import { familyQuestions } from '../data/familyQuestions';
+import { debateCards } from '../data/debateCards';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import { translations, type TranslationKey } from '../i18n/translations';
 
-export const MODE_KEYS = ['casual', 'teman', 'deep', 'versus', 'married', 'parting', 'boysgang', 'girlsgang', 'family'] as const;
+export const MODE_KEYS = ['casual', 'teman', 'deep', 'versus', 'debat', 'married', 'parting', 'boysgang', 'girlsgang', 'family'] as const;
 export type Mode = (typeof MODE_KEYS)[number];
 
 type Pool = Record<Language, readonly string[]>;
@@ -22,6 +23,10 @@ const POOLS: Record<Mode, Pool> = {
   versus: {
     en: versusQuestions.en.map(q => q.text),
     id: versusQuestions.id.map(q => q.text),
+  },
+  debat: {
+    en: debateCards.en.map(card => card.thesis),
+    id: debateCards.id.map(card => card.thesis),
   },
   married: marriedQuestions,
   parting: partingQuestions,

@@ -353,6 +353,39 @@
   font-weight: 500;
   color: var(--redup);
 }
+.po-debat {
+  max-width: 760px;
+}
+.po-debat .po-q {
+  max-width: 25ch;
+  font-size: clamp(1.75rem, 4.3vw, 3.5rem);
+}
+.po-argumen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px clamp(20px, 4vw, 44px);
+  margin-top: clamp(16px, 3vw, 28px);
+}
+.po-argumen > div {
+  padding-top: 8px;
+  border-top: 1px solid var(--garis);
+}
+.po-argumen dt {
+  font-weight: 800;
+}
+.po-argumen dd {
+  margin-top: 4px;
+  color: var(--redup);
+  line-height: 1.45;
+}
+.po-tanggapan {
+  margin-top: 16px;
+  font-weight: 700;
+}
+.po-debat .po-catatan {
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
 .po-habis-kata {
   max-width: 34ch;
   margin-top: clamp(16px, 2vw, 26px);
@@ -590,6 +623,9 @@
   }
 }
 @media (max-width: 599px) {
+  .po-argumen {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .po-atas {
     justify-content: center;
   }
