@@ -1,20 +1,30 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Truth or Truth
 
-# Run and deploy your AI Studio app
+Pilih satu set kartu, bacakan pertanyaannya, lalu lanjutkan obrolan. Ada mode untuk pasangan baru, teman, pasangan menikah, dan keluarga. Mode Versus memberi skor berdasarkan pilihan dua pemain.
 
-This contains everything you need to run your app locally.
+[Main Truth or Truth](https://longconnect.vercel.app/).
 
-View your app in AI Studio: https://ai.studio/apps/e07d824f-b6af-497c-a89e-9fa294949b1b
+- Pertanyaan dan antarmuka tersedia dalam bahasa Indonesia dan Inggris.
+- Ada sembilan mode. Setiap mode menyimpan posisi putaran di browser agar kamu bisa melanjutkan nanti.
+- Permainan berjalan di browser tanpa akun. Jawaban diucapkan saat bermain dan tidak dikirim ke server.
 
-## Run Locally
+## Menjalankan di komputer sendiri
 
-**Prerequisites:**  Node.js
+Gunakan Node.js 20.19 atau 22.12 ke atas.
 
+```bash
+npm ci
+npm run dev
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Buka [http://localhost:5183](http://localhost:5183). Untuk mengecek tipe, jalankan `npm run lint`. Untuk membuat versi statis di `dist/`, jalankan `npm run build`.
+
+## Struktur
+
+- `src/data/` memuat kartu pertanyaan dalam dua bahasa.
+- `src/game/` memuat daftar mode, urutan kartu, dan penyimpanan putaran.
+- `src/i18n/` memuat terjemahan antarmuka.
+
+## Lisensi
+
+Kode tersedia dengan [lisensi MIT](LICENSE).
