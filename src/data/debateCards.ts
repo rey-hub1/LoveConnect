@@ -8,158 +8,209 @@ interface DebateCard {
 }
 
 export const debateCards = bilingualPool<DebateCard>([
+  // Pembuka: debat receh yang semua orang punya jawabannya
   [
     {
-      thesis: 'The best hangouts are *spontaneous*.',
-      for: 'A last-minute invite can turn an ordinary day into a good one.',
-      against: 'Planning ahead makes it easier for busy friends to join.',
-      prompt: 'Would you rather get an invite tonight or set a date for next week?',
+      thesis: 'Chicken porridge tastes better *stirred*.',
+      for: 'Every spoonful gets the same mix of broth, chicken, and crackers.',
+      against: 'Left alone, the crackers stay crunchy and it still looks like food.',
+      prompt: 'Can you tell anything about a person from how they eat their porridge?',
     },
     {
-      thesis: 'Nongkrong paling seru itu yang *spontan*.',
-      for: 'Ajakan dadakan bisa bikin hari yang biasa aja jadi seru.',
-      against: 'Kalau janjian dari jauh hari, teman yang sibuk juga bisa ikut.',
-      prompt: 'Kalian lebih suka diajak malam ini atau janjian buat minggu depan?',
+      thesis: 'Bubur ayam paling enak dimakan *diaduk*.',
+      for: 'Tiap suapan rasanya rata: kuah, ayam, sama kerupuknya nyatu semua.',
+      against: 'Kalau nggak diaduk, kerupuknya tetap kriuk dan tampilannya masih kayak makanan.',
+      prompt: 'Menurut kalian, cara orang makan bubur bisa nunjukin sifatnya nggak?',
+    },
+  ],
+
+  // Pemanasan: hot take soal gebetan dan teman
+  [
+    {
+      thesis: 'Whoever asks for the *first date* should pay.',
+      for: 'The person who invites also picks the place, so the bill is part of the offer.',
+      against: 'Splitting from day one keeps you on equal footing, and nobody feels they owe anything.',
+      prompt: 'Does the rule still hold when the woman is the one who asks?',
+    },
+    {
+      thesis: 'Yang ngajak *kencan pertama*, dia yang bayar.',
+      for: 'Yang ngajak juga yang milih tempat, jadi bayarnya termasuk bagian dari ajakan.',
+      against: 'Patungan dari awal bikin dua-duanya setara, dan nggak ada yang ngerasa utang budi.',
+      prompt: 'Kalau yang ngajak cewek, aturannya masih berlaku?',
     },
   ],
   [
     {
-      thesis: 'Friends should *split the bill* based on what they order.',
-      for: 'People can order something cheap without paying for everyone else’s extras.',
-      against: 'If everyone ordered roughly the same, splitting evenly saves time.',
-      prompt: 'What if one person only ordered a drink?',
+      thesis: '*Ghosting* can be kinder than an outright rejection.',
+      for: 'After a date or two, a long rejection can sting more than silence, and some people argue back.',
+      against: 'Silence leaves the other person guessing, when one short message would let them move on.',
+      prompt: 'After how many dates do you owe someone an explanation?',
     },
     {
-      thesis: 'Kalau makan bareng teman, *bayarnya* mending sesuai pesanan masing-masing.',
-      for: 'Yang pesan murah nggak perlu ikut bayar tambahan pesanan orang lain.',
-      against: 'Kalau pesanannya mirip-mirip, bagi rata lebih praktis.',
-      prompt: 'Gimana kalau ada satu orang yang cuma pesan minum?',
-    },
-  ],
-  [
-    {
-      thesis: 'Put your *phones* away when you hang out.',
-      for: 'It’s easier to stay in the conversation when nobody is checking notifications.',
-      against: 'Sharing a video or looking up an old photo can be part of the fun.',
-      prompt: 'When does using a phone start to feel rude to you?',
-    },
-    {
-      thesis: 'Pas nongkrong, *HP* sebaiknya disimpan dulu.',
-      for: 'Obrolan lebih nyambung kalau nggak kepotong setiap ada notifikasi.',
-      against: 'Kadang nunjukin video atau foto lama justru bikin obrolan makin seru.',
-      prompt: 'Kapan main HP mulai terasa nggak sopan buat kalian?',
+      thesis: '*Ghosting* kadang lebih baik daripada nolak terang-terangan.',
+      for: 'Baru jalan sekali-dua kali, ditolak panjang lebar bisa lebih nyakitin, apalagi kalau orangnya malah ngajak debat.',
+      against: 'Didiemin bikin orang nebak-nebak terus, padahal satu chat singkat udah cukup buat dia move on.',
+      prompt: 'Setelah berapa kali ketemu, kamu wajib kasih penjelasan?',
     },
   ],
   [
     {
-      thesis: 'It’s better to give a *requested gift* than a surprise.',
-      for: 'You know the person will use it or has been wanting it.',
-      against: 'A surprise can show you remembered something they mentioned in passing.',
-      prompt: 'What made the most memorable gift you got stick with you?',
+      thesis: 'If you lend a friend money, treat it as *gone*.',
+      for: 'If you never expect it back, you won’t resent them every time they buy something nice.',
+      against: 'Quietly writing it off lets the borrower off the hook, and it can become a habit.',
+      prompt: 'Have you ever had to chase a friend for money? How did it end?',
     },
     {
-      thesis: 'Lebih baik kasih *hadiah yang diminta* daripada bikin kejutan.',
-      for: 'Kamu tahu barangnya bakal kepakai atau memang sudah lama dia pengin.',
-      against: 'Kejutan bisa nunjukin kalau kamu ingat hal kecil yang pernah dia sebut.',
-      prompt: 'Apa yang bikin hadiah paling berkesan buat kalian susah dilupain?',
+      thesis: 'Kalau minjemin uang ke teman, anggap aja *hilang*.',
+      for: 'Kalau dari awal nggak berharap balik, kamu nggak bakal dongkol tiap lihat dia jajan.',
+      against: 'Kalau diikhlasin terus, yang minjem jadi kebiasaan dan nggak belajar tanggung jawab.',
+      prompt: 'Pernah nagih utang ke teman? Ujungnya gimana?',
+    },
+  ],
+
+  // Mulai nyerempet: hidup, kerja, dan aturan
+  [
+    {
+      thesis: 'If you get a chance to work *abroad*, take it.',
+      for: 'Higher pay, savings in a stronger currency, and experience you can bring back home.',
+      against: 'You leave family and friends behind, and a country that needs people to stay and help fix it.',
+      prompt: 'What would make you stay, or come back?',
+    },
+    {
+      thesis: 'Kalau ada kesempatan kerja di *luar negeri*, mending kabur aja dulu.',
+      for: 'Gaji lebih gede, tabungan dalam mata uang yang lebih kuat, dan pengalaman yang bisa dibawa pulang.',
+      against: 'Kamu ninggalin keluarga, teman, dan negara yang butuh orang buat bertahan dan ikut benerin.',
+      prompt: 'Apa yang bisa bikin kamu bertahan, atau balik lagi?',
     },
   ],
   [
     {
-      thesis: 'A *close friend* should tell you when you’re in the wrong.',
-      for: 'Hearing it from someone you trust gives you a chance to put things right.',
-      against: 'Right after an argument, you might need someone to listen before you can take feedback.',
-      prompt: 'If you’d just had a fight, would you want to hear it right away?',
+      thesis: '*Paylater* does young people more harm than good.',
+      for: 'One tap turns a want into debt, and late fees pile up faster than most people expect.',
+      against: 'Used carefully, it can cover a real emergency or spread the cost of something you need without interest.',
+      prompt: 'What’s the last thing you bought on paylater, and would you buy it again?',
     },
     {
-      thesis: '*Teman dekat* harus berani bilang kalau kamu salah.',
-      for: 'Kalau dengarnya dari orang yang kamu percaya, kamu punya kesempatan buat memperbaiki keadaan.',
-      against: 'Habis ribut, kadang kamu perlu didengerin dulu supaya bisa menerima masukan.',
-      prompt: 'Kalau baru habis ribut, kalian mau langsung ditegur atau dikasih waktu dulu?',
-    },
-  ],
-  [
-    {
-      thesis: 'It’s better to state your *reason* when you turn down an invite.',
-      for: 'A short explanation can reassure a friend that you still want to see them.',
-      against: 'Sometimes the reason is private, and a kind no should be enough.',
-      prompt: 'How would you want a friend to respond if they needed a night to themselves?',
-    },
-    {
-      thesis: 'Kalau nolak ajakan, lebih baik bilang *alasannya*.',
-      for: 'Alasan singkat bisa bikin teman ngerti kalau kamu masih pengin ketemu lain kali.',
-      against: 'Kadang alasannya pribadi, dan nolak dengan sopan sudah cukup.',
-      prompt: 'Kalau teman cuma pengin malam itu sendirian, kalian berharap dia bilang apa?',
+      thesis: '*Paylater* lebih banyak bikin anak muda susah daripada terbantu.',
+      for: 'Sekali klik, barang yang cuma pengin langsung jadi utang, dan dendanya numpuk lebih cepat dari perkiraan.',
+      against: 'Kalau dipakai hati-hati, bisa nolong pas darurat atau nyicil barang yang memang dibutuhin tanpa bunga.',
+      prompt: 'Barang terakhir yang kalian beli pakai paylater apa, dan bakal beli lagi nggak?',
     },
   ],
   [
     {
-      thesis: 'Lending *money* to friends does more harm than good.',
-      for: 'Having to chase repayment can strain the friendship.',
-      against: 'A small loan from someone you trust can help in a genuine emergency.',
-      prompt: 'What would you need to agree on before lending or borrowing?',
+      thesis: 'Kids under 16 shouldn’t be allowed on *social media*.',
+      for: 'Endless feeds, strangers, and online gambling ads hit hardest at that age.',
+      against: 'A ban is easy to dodge and pushes kids onto hidden accounts. Teaching them might protect them better.',
+      prompt: 'How old were you when you made your first account, and what do you wish someone had told you?',
     },
     {
-      thesis: 'Pinjam-meminjam *uang* sama teman lebih sering bikin masalah.',
-      for: 'Kalau sampai harus nagih berkali-kali, hubungan bisa jadi canggung.',
-      against: 'Pinjaman kecil dari teman yang dipercaya bisa bantu saat benar-benar kepepet.',
-      prompt: 'Apa yang perlu disepakati dulu sebelum kalian mau minjam atau minjemin?',
+      thesis: 'Anak di bawah 16 tahun harusnya dilarang punya akun *medsos*.',
+      for: 'Di umur segitu, konten tanpa ujung, orang asing, sampai iklan judol paling gampang nyantol.',
+      against: 'Larangan gampang diakali dan bikin anak main diam-diam. Diajarin cara pakainya bisa lebih melindungi.',
+      prompt: 'Umur berapa kamu bikin akun pertama, dan apa yang kamu harap dikasih tahu waktu itu?',
+    },
+  ],
+
+  // Politik yang lagi rame: kebijakan, bukan tokoh
+  [
+    {
+      thesis: 'The *free school meals* budget would do more good in schools and teachers’ pay.',
+      for: 'Repeated food-poisoning cases and messy kitchens raise doubts about where the money goes, while many teachers are still underpaid.',
+      against: 'Hungry kids struggle to learn, and for some families it’s the best meal of the day. Fix the kitchens, not the program.',
+      prompt: 'If you ran the program for a year, what’s the first thing you’d change?',
+    },
+    {
+      thesis: 'Anggaran *MBG* mending dialihin buat sekolah dan gaji guru.',
+      for: 'Kasus keracunan yang berulang dan dapur yang berantakan bikin ragu uangnya tepat sasaran, padahal banyak guru honorer masih digaji kecil.',
+      against: 'Anak lapar susah belajar, dan buat sebagian keluarga itu makan paling layak seharian. Yang dibenerin dapurnya, bukan programnya.',
+      prompt: 'Kalau kalian yang pegang programnya setahun, apa yang pertama kalian ubah?',
     },
   ],
   [
     {
-      thesis: 'It’s better to take a *stable job* than chase work you love.',
-      for: 'A predictable income gives you room to plan and support people who depend on you.',
-      against: 'If a job drains you every day, the stability can come at a personal cost.',
-      prompt: 'What would make you willing to take the risk?',
+      thesis: 'Sanitary *pads* should be VAT-free, like rice and eggs.',
+      for: 'Periods aren’t a choice, and some women go without pads on the first days because they can’t afford them.',
+      against: 'Every exemption shrinks the tax base. Direct help for poor households could do more for the same cost.',
+      prompt: 'What else do you think should count as a basic need?',
     },
     {
-      thesis: 'Lebih baik pilih *kerjaan stabil* daripada ngejar kerjaan yang kamu suka.',
-      for: 'Penghasilan yang pasti bikin kamu lebih gampang bikin rencana dan bantu orang yang bergantung sama kamu.',
-      against: 'Kalau tiap hari kerjaannya bikin kamu capek luar dalam, kestabilan itu ada harganya.',
-      prompt: 'Dalam kondisi apa kalian berani ambil risiko?',
-    },
-  ],
-  [
-    {
-      thesis: 'A good *apology* needs a plan to make things right.',
-      for: 'A specific next step shows the other person what they can expect to change.',
-      against: 'Sometimes you need to acknowledge the hurt before either person knows what would help.',
-      prompt: 'What would you need to hear first after someone lets you down?',
-    },
-    {
-      thesis: '*Minta maaf* baru berarti kalau ada rencana buat memperbaiki keadaan.',
-      for: 'Langkah yang jelas bikin orang lain tahu perubahan apa yang bisa dia harapkan.',
-      against: 'Kadang orang perlu dengar dulu kalau rasa sakitnya diakui, walau solusinya belum ketemu.',
-      prompt: 'Kalau habis dikecewakan, apa yang pengin kalian dengar dulu?',
+      thesis: '*Pembalut* harusnya bebas PPN, sama kayak beras dan telur.',
+      for: 'Haid bukan pilihan, dan ada perempuan yang terpaksa nggak pakai pembalut di hari-hari awal karena nggak punya uang.',
+      against: 'Tiap pengecualian bikin penerimaan pajak bolong. Bantuan langsung ke keluarga miskin bisa lebih tepat sasaran dengan biaya yang sama.',
+      prompt: 'Barang apa lagi yang menurut kalian harusnya masuk kebutuhan pokok?',
     },
   ],
   [
     {
-      thesis: 'Friends with very different *values* can stay close.',
-      for: 'Years of showing up for each other can matter more than agreeing on everything.',
-      against: 'Some disagreements affect how safe or understood you feel around that person.',
-      prompt: 'Which differences can you live with, and where would you draw the line?',
+      thesis: 'Lawmakers’ *pay* should depend on how well they do the job.',
+      for: 'Most workers get docked for skipping work. People paid with taxes shouldn’t be the exception.',
+      against: 'Good lawmaking is hard to measure, and attendance targets could hand party bosses another way to lean on members.',
+      prompt: 'If you graded them, what would you measure?',
     },
     {
-      thesis: 'Orang yang *prinsip hidupnya* beda jauh tetap bisa temenan dekat.',
-      for: 'Bertahun-tahun saling ada buat satu sama lain bisa lebih berarti daripada selalu sepakat.',
-      against: 'Ada perbedaan yang bikin kamu jadi nggak nyaman atau merasa nggak dimengerti.',
-      prompt: 'Perbedaan apa yang masih bisa kalian terima, dan apa batasnya?',
+      thesis: '*Gaji anggota DPR* harusnya tergantung kinerja.',
+      for: 'Pekerja biasa dipotong gaji kalau bolos. Yang digaji pakai pajak rakyat harusnya nggak dikecualikan.',
+      against: 'Kualitas bikin undang-undang susah diukur, dan target absen bisa jadi alat ketua partai buat menekan anggotanya.',
+      prompt: 'Kalau kalian yang ngasih rapor, apa yang bakal kalian nilai?',
     },
   ],
   [
     {
-      thesis: 'It’s worth talking through a *disagreement* even if nobody changes their mind.',
-      for: 'You can leave understanding where your friend is coming from.',
-      against: 'When you’re going in circles, dropping the subject can give you both some breathing room.',
-      prompt: 'Which topic from today can you now see from your friend’s point of view?',
+      thesis: 'Regional heads should be *chosen by local councils*, not by direct election.',
+      for: 'Direct elections cost tens of trillions of rupiah, and candidates who spend big may try to earn it back once in office.',
+      against: 'Picking your own leader is a right won in Reformasi, and deals among a few councillors are harder to watch than a public vote.',
+      prompt: 'In the last regional election, did you vote for the program or for a face you recognized?',
     },
     {
-      thesis: '*Beda pendapat* tetap layak dibahas walau nggak ada yang berubah pikiran.',
-      for: 'Kalian bisa selesai ngobrol dengan lebih paham kenapa temanmu punya pendapat itu.',
-      against: 'Kalau obrolannya sudah muter-muter, berhenti dulu bisa bikin kalian sama-sama lega.',
-      prompt: 'Dari semua topik tadi, mana yang sekarang bisa kamu lihat dari sisi temanmu?',
+      thesis: 'Kepala daerah mending *dipilih DPRD* aja, nggak usah pilkada langsung.',
+      for: 'Pilkada langsung makan anggaran puluhan triliun, dan calon yang keluar modal besar bisa tergoda balik modal setelah menjabat.',
+      against: 'Milih pemimpin sendiri itu hak hasil Reformasi, dan transaksi di antara segelintir anggota dewan lebih susah diawasi daripada suara rakyat.',
+      prompt: 'Di pilkada terakhir, kalian milih karena programnya atau karena kenal mukanya?',
+    },
+  ],
+  [
+    {
+      thesis: 'The state should be able to *seize* wealth nobody can explain, even before a conviction.',
+      for: 'Corrupt officials move money long before a trial ends. Waiting for a verdict gives them time to hide it.',
+      against: 'Without a verdict, the power to seize can be used to squeeze critics or rivals, and anyone could become a target.',
+      prompt: 'Which worries you more: a corrupt official getting away, or an innocent person losing everything?',
+    },
+    {
+      thesis: 'Negara boleh *menyita* harta yang nggak jelas asal-usulnya, walau pemiliknya belum divonis.',
+      for: 'Koruptor bisa mindahin uangnya jauh sebelum sidang selesai. Nunggu vonis sama aja ngasih waktu buat ngumpetin.',
+      against: 'Tanpa vonis, wewenang menyita bisa dipakai buat menekan pengkritik atau lawan, dan siapa pun bisa kena.',
+      prompt: 'Mana yang lebih bikin kalian khawatir: koruptor lolos, atau orang nggak bersalah kehilangan hartanya?',
+    },
+  ],
+  [
+    {
+      thesis: 'Street *protests* are still the surest way to get heard.',
+      for: 'Some bills only got taken seriously after the streets filled up.',
+      against: 'When things turn violent, the demands get buried. Petitions, hearings, and the ballot leave a record that lasts longer.',
+      prompt: 'Is there an issue that would get you out on the street? Why that one?',
+    },
+    {
+      thesis: '*Demo* masih jadi cara paling ampuh biar suara rakyat didengar.',
+      for: 'Ada undang-undang yang baru dibahas serius setelah jalanan penuh massa.',
+      against: 'Kalau ricuh, tuntutannya malah tenggelam. Petisi, audiensi, dan pemilu meninggalkan jejak yang lebih awet.',
+      prompt: 'Isu apa yang bisa bikin kalian ikut turun ke jalan, dan kenapa itu?',
+    },
+  ],
+
+  // Penutup: tetap temenan setelah debat
+  [
+    {
+      thesis: 'Friends who vote differently can still *talk politics*.',
+      for: 'You already trust each other, so you may hear the other side more fairly from a friend than from your feed.',
+      against: 'Some topics touch how safe a person feels, and keeping the friendship can mean knowing when to stop.',
+      prompt: 'Which take from tonight made you think twice?',
+    },
+    {
+      thesis: 'Teman yang beda *pilihan politik* tetap bisa ngobrolin politik bareng.',
+      for: 'Kalian udah saling percaya, jadi sisi lain bisa lebih adil didengar dari teman daripada dari timeline.',
+      against: 'Ada topik yang menyangkut rasa aman seseorang, dan menjaga pertemanan kadang berarti tahu kapan berhenti.',
+      prompt: 'Dari semua topik tadi, pendapat siapa yang bikin kamu mikir ulang?',
     },
   ],
 ]);

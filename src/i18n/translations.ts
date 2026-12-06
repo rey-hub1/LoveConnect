@@ -135,36 +135,36 @@ export const translations = {
   'mode.casual.label': { en: 'Fall in Love', id: 'Jatuh Cinta' },
   'mode.casual.tagline': { en: 'Getting to know you', id: 'Buat yang baru kenal' },
   'mode.casual.desc': {
-    en: 'First impressions, little green flags, and dates you might actually go on.',
-    id: 'Kesan pertama, green flag kecil, dan ide buat jalan berdua.',
+    en: 'First impressions, green flags, the ick, and dates you might actually go on.',
+    id: 'Kesan pertama, green flag, hal yang bikin ilfeel, sampai ide nge-date yang beneran bisa dijalanin.',
   },
 
   'mode.teman.label': { en: 'More Than Friends?', id: 'Teman' },
   'mode.teman.tagline': { en: 'Close, but undefined', id: 'Buat yang lagi HTS' },
   'mode.teman.desc': {
-    en: 'For two people who are close but haven’t put a label on it. Talk about mixed signals, boundaries, and what you each want.',
-    id: 'Buat yang udah dekat tapi belum punya status. Bahas kode yang suka bikin nebak, batas masing-masing, dan maunya apa.',
+    en: 'For two people who are close but haven’t put a label on it. Talk about mixed signals, matching energy, boundaries, and what you each want.',
+    id: 'Buat yang udah dekat tapi belum punya status. Bahas kode yang bikin nebak, balas energi, batas masing-masing, dan maunya apa.',
   },
 
   'mode.deep.label': { en: 'Deep Talk', id: 'Obrolan Dalam' },
   'mode.deep.tagline': { en: 'For close partners', id: 'Buat yang udah dekat' },
   'mode.deep.desc': {
-    en: 'For couples who want to talk about trust, boundaries, and what they find hard to ask for.',
-    id: 'Buat pasangan yang mau ngobrol soal kepercayaan, batas pribadi, dan hal yang susah diminta.',
+    en: 'For couples who want to talk about trust, overthinking, privacy, and what they find hard to ask for.',
+    id: 'Buat pasangan yang mau ngobrol soal kepercayaan, overthinking, privasi, dan hal yang susah diminta.',
   },
 
   'mode.versus.label': { en: 'Versus Mode', id: 'Mode Versus' },
   'mode.versus.tagline': { en: 'Who does that?', id: 'Siapa yang suka begitu?' },
   'mode.versus.desc': {
-    en: 'Who remembers your order? Who says they’re on the way while still at home? Pick one and keep score.',
-    id: 'Siapa yang hafal pesananmu? Siapa yang ngaku udah otw padahal masih di rumah? Pilih dan adu skor.',
+    en: 'Who checks out on paylater at midnight? Who says they’re on the way while still at home? Pick one and keep score.',
+    id: 'Siapa yang checkout paylater tengah malam? Siapa yang ngaku udah otw padahal masih di rumah? Pilih dan adu skor.',
   },
 
   'mode.married.label': { en: 'Married Life', id: 'Kehidupan Menikah' },
   'mode.married.tagline': { en: 'Life under one roof', id: 'Hidup satu atap' },
   'mode.married.desc': {
-    en: 'Talk through chores, money, family, and staying close when life gets busy.',
-    id: 'Obrolin tugas rumah, duit, keluarga besar, dan cara tetap dekat pas sama-sama sibuk.',
+    en: 'Talk through chores, money from paylater to supporting parents, family, and staying close when life gets busy.',
+    id: 'Obrolin tugas rumah, duit dari paylater sampai kiriman buat ortu, keluarga besar, dan cara tetap dekat pas sama-sama sibuk.',
   },
 
   'mode.parting.label': { en: 'Before "Us" Becomes "You and Me"', id: 'Sebelum "Kita" Jadi "Aku dan Kamu" Lagi' },
@@ -177,29 +177,29 @@ export const translations = {
   'mode.boysgang.label': { en: 'Boys Gang', id: 'Boys Gang' },
   'mode.boysgang.tagline': { en: 'With the guys', id: 'Tongkrongan cowok' },
   'mode.boysgang.desc': {
-    en: 'Old hangout stories, hobby debates, work, money, and the stuff you rarely bring up with the guys.',
-    id: 'Cerita tongkrongan, debat hobi, kerjaan, duit, sampai hal yang jarang lo bahas sama anak-anak.',
+    en: 'Hangout stories, gaming, job hunting, get-rich-quick traps, and the stuff you rarely bring up with the guys.',
+    id: 'Cerita tongkrongan, mabar, cari kerja, godaan cepet kaya, sampai hal yang jarang lo bahas sama anak-anak.',
   },
 
   'mode.girlsgang.label': { en: 'Girls Gang', id: 'Girls Gang' },
   'mode.girlsgang.tagline': { en: 'With the girls', id: 'Tongkrongan cewek' },
   'mode.girlsgang.desc': {
-    en: 'Group-chat stories, different stages of life, and having each other’s backs through work, body talk, and dating.',
-    id: 'Cerita dari grup, temenan pas udah beda fase, dan saling dukung soal kerjaan, penampilan, dan dating.',
+    en: 'Group-chat stories, regretted checkouts, fandoms, and having each other’s backs through work, body talk, and dating.',
+    id: 'Cerita dari grup, racun checkout, fangirling, dan saling dukung soal kerjaan, penampilan, dan dating.',
   },
 
   'mode.family.label': { en: 'Family Time', id: 'Waktu Keluarga' },
   'mode.family.tagline': { en: 'Around the family table', id: 'Pas keluarga kumpul' },
   'mode.family.desc': {
-    en: 'Dig up old photos, trade family stories, and ask who actually knows the recipe.',
-    id: 'Buka foto lama, tukeran cerita lintas umur, dan cari tahu siapa yang hafal resep keluarga.',
+    en: 'Dig up old photos, guess each other’s slang, trade family stories, and ask who actually knows the recipe.',
+    id: 'Buka foto lama, tebak-tebakan bahasa gaul, tukeran cerita lintas umur, dan cari tahu siapa yang hafal resep keluarga.',
   },
 
   'mode.debat.label': { en: 'Casual Debate', id: 'Debat Santai' },
   'mode.debat.tagline': { en: 'Trade takes with a friend', id: 'Tukeran pendapat sama teman' },
   'mode.debat.desc': {
-    en: 'Read a thesis and arguments from both sides, then take turns sharing your take.',
-    id: 'Baca satu tesis dan argumen dari dua sisi, lalu gantian kasih pendapat.',
+    en: 'From stirred porridge to direct elections: read a thesis and both sides, then take turns sharing your take.',
+    id: 'Dari bubur diaduk sampai pilkada lewat DPRD: baca tesis dan argumen dua sisi, lalu gantian kasih pendapat.',
   },
 
   'about.pageTitle': { en: 'About', id: 'Tentang' },

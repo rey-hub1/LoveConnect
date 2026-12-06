@@ -15,12 +15,14 @@ export const partingQuestions = bilingualPool([
   ["What part of this decision feels *settled* for you, and what are you still thinking through?", "Bagian mana dari keputusan ini yang udah *bulat* buat kamu, dan mana yang masih kamu pikirin?"],
   ["If we both wanted to stay together, what *change* could we realistically make?", "Kalau kita sama-sama masih pengin lanjut, *perubahan* apa yang beneran sanggup kita jalanin?"],
 
-  // Kalau berpisah: rutinitas, barang, kontak & teman
+  // Kalau berpisah: rutinitas, barang, akun, kontak & teman
   ["If we part, what do we usually *help each other with* that we'll need to handle differently?", "Kalau kita pisah, urusan apa yang sekarang kita tangani *bareng* dan nanti perlu cara lain?"],
   ["If we need to return each other's *things*, what would be the easiest way for you?", "Kalau nanti perlu balikin *barang* satu sama lain, cara apa yang paling nyaman buatmu?"],
+  ["What should we do with *shared accounts*, like streaming plans or passwords?", "*Akun bareng*, kayak langganan streaming atau password, enaknya diapain?"],
   ["If we split up, what would feel right about *texts and calls* in the first week?", "Kalau kita pisah, gimana enaknya soal *chat dan telepon* di minggu pertama?"],
+  ["For now, would you rather we *unfollow*, mute, or stay connected online?", "Untuk sekarang, kamu lebih nyaman kita *unfollow*, mute, atau tetap terhubung di medsos?"],
   ["How could we tell our *mutual friends* about a breakup without making them pick a side?", "Kalau jadi pisah, gimana kita ngabarin *teman bareng* tanpa bikin mereka harus pilih pihak?"],
-  ["If this ends, what would you like to do with the *photos of us* we've posted?", "Kalau hubungan ini berakhir, *foto berdua* yang udah kita unggah enaknya diapain?"],
+  ["If this ends, should the *photos of us* we've posted be archived, deleted, or left up?", "Kalau hubungan ini berakhir, *foto berdua* yang udah diunggah enaknya di-archive, dihapus, atau dibiarin?"],
 
   // Penutup: kembali ke diri sendiri
   ["What did you learn about yourself with me that you want to *take with you* after this?", "Apa yang kamu pelajari tentang dirimu selama sama aku dan mau kamu *bawa* setelah ini?"],

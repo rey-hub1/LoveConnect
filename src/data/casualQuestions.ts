@@ -6,27 +6,31 @@
 import { bilingualPool } from './bilingualPool';
 
 export const casualQuestions = bilingualPool([
-  // Pembuka: hal kecil yang gampang dijawab
-  ["When you walk into a new cafe, which *seat* do you claim first?", "Kalau masuk kafe baru, *tempat duduk* mana yang langsung kamu incar?"],
-  ["What's in your *bag* that would tell me something about you?", "Barang apa di *tas* kamu yang bisa ngasih petunjuk tentang kamu orangnya gimana?"],
-  ["Which *movie* would you put on if you wanted me to get your sense of humor?", "*Film* apa yang bakal kamu putar biar aku ngerti selera humormu?"],
-  ["What did you assume about me before we *talked*?", "Sebelum kita *ngobrol*, kamu sempat ngira aku orangnya kayak gimana?"],
+  // Pembuka: kesan pertama dan isi HP
+  ["What did you assume about me before we actually *talked*?", "Sebelum kita beneran *ngobrol*, kamu ngira aku orangnya kayak gimana?"],
+  ["Which *app* on your phone would expose you the most?", "*Aplikasi* apa di HP kamu yang paling bisa ngebongkar kamu orangnya kayak gimana?"],
+  ["Be honest: what's been showing up on your *FYP* lately?", "Jujur deh, *FYP* kamu belakangan isinya apa aja?"],
+  ["Which *song* would you play so I'd get your vibe right away?", "*Lagu* apa yang bakal kamu puter biar aku langsung nangkep vibes kamu?"],
+  ["What's the *comfort show* you rewatch when life gets to be a lot?", "*Tontonan* apa yang kamu tonton ulang terus pas lagi capek sama hidup?"],
 
   // Mulai tertarik
   ["When I make you *flustered*, how can I tell?", "Kalau aku bikin kamu *salting*, biasanya kelihatan dari apanya?"],
-  ["What's a little *green flag* you'd look for the first time we go out?", "Pas kita pertama kali jalan berdua, *green flag* kecil apa yang bakal kamu perhatiin?"],
-  ["When you like someone, what's the first thing you *tell your friends* about them?", "Kalau lagi suka sama seseorang, apa yang pertama kamu *ceritain ke temen* soal dia?"],
-  ["What kind of *message* makes you want to reply right away?", "*Chat* kayak apa yang bikin kamu pengin langsung bales?"],
+  ["What's a small *green flag* that wins you over instantly?", "*Green flag* kecil apa yang langsung bikin kamu luluh?"],
+  ["What tiny thing gives you *the ick* right away?", "Hal sepele apa yang bisa bikin kamu langsung *ilfeel*?"],
+  ["What kind of *text* makes you reply right away?", "*Chat* kayak gimana yang bikin kamu langsung bales, nggak pakai nunggu?"],
+  ["Are you a *voice note* person or a long-text person?", "Kamu tim *voice note* atau tim ngetik panjang?"],
+  ["What's your *love language*, and how would I notice it?", "*Love language* kamu apa, dan aku bisa lihat dari mana?"],
+  ["When you like someone, what do you *spill* to your friends first?", "Kalau lagi suka sama orang, apa yang pertama kamu *spill* ke temen?"],
 
-  // Bayangin jalan berdua
-  ["Where would you take me on a *cheap date* near here?", "Kalau kita mau jalan berdua di sekitar sini dan *budget*-nya tipis, kamu bakal ajak aku ke mana?"],
-  ["Which *food* would you take me out to try if I let you order for us?", "Kalau kamu yang pilih menu, *makanan* apa yang mau kamu kenalin ke aku?"],
-  ["If it starts raining while we're out together, what's your *backup plan*?", "Kalau tiba-tiba hujan pas kita lagi jalan berdua, *plan B* kamu apa?"],
-  ["What's an easy *backup topic* when the conversation goes quiet?", "Kalau obrolan mendadak hening, biasanya kamu buka *topik* apa?"],
-  ["What's something you'd happily be *bad at together* on a date?", "Kalau lagi jalan berdua, mau nyobain apa yang tetap seru walaupun kita *sama-sama nggak jago*?"],
-  ["If I invited you to hang out with my friends, what could I do to make it *less awkward* for you?", "Kalau aku ajak kamu nongkrong bareng temen-temenku, aku harus ngapain biar kamu nggak *canggung*?"],
+  // Bayangin nge-date
+  ["Where would you take me on a date near here if the *budget* was tight?", "Kalau *budget* lagi tipis, kamu bakal ajak aku nge-date ke mana di sekitar sini?"],
+  ["If you ordered for both of us, which *food* would you make me try?", "Kalau kamu yang pesenin, *makanan* apa yang pengin kamu kenalin ke aku?"],
+  ["What would you happily be *bad at together*: karaoke, padel, or bowling?", "Mau nyobain apa bareng walaupun kita *sama-sama cupu*: karaoke, padel, atau bowling?"],
+  ["If it suddenly rains while we're out, what's your *plan B*?", "Kalau tiba-tiba hujan pas kita lagi jalan, *plan B* kamu apa?"],
+  ["If I met your friends, what could I do so it's *not awkward*?", "Kalau aku ketemu circle kamu, aku harus ngapain biar nggak *canggung*?"],
+  ["When would you *soft launch* someone on your story?", "Kapan kamu bakal *soft launch* seseorang di story?"],
 
   // Sebelum pulang
-  ["If we're having fun together, what excuse would you use to stay out for *another hour*?", "Kalau lagi seru-serunya jalan berdua, kamu bakal cari alasan apa biar bisa bareng aku *sejam lagi*?"],
-  ["What *song* would you put on while heading home after dropping me off?", "Abis nganterin aku pulang, *lagu* apa yang bakal kamu puter di jalan balik ke rumah?"],
+  ["If we're having fun, what excuse would you use to stay *another hour*?", "Kalau lagi seru-serunya, kamu bakal cari alasan apa biar bisa bareng aku *sejam lagi*?"],
+  ["After we say bye tonight, what would your *first text* to me say?", "Habis kita pisah malam ini, *chat pertama* kamu ke aku bakal isinya apa?"],
 ]);
