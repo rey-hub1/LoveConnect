@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truth or Truth — Kalender Sobek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kertas:#f6f2e7; --lembar:#fffdf7; --tinta:#1b1a17; --abu:#5d584c; --garis:#cfc8b6;
+  --merah:#d3231c; --biru:#1e3fae; --hijau:#0e7743; --jingga:#d9580b; --magenta:#bd1a5c; --cokelat:#7b4a1c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:var(--kertas);color:var(--tinta);font-family:"Archivo",sans-serif;font-stretch:100%}
+.k{font-stretch:68%;text-transform:uppercase;letter-spacing:.04em}
+.angka{font-family:"Rozha One",serif;line-height:.8;font-variant-numeric:lining-nums}
+
+.kop{height:128px;background:var(--merah);color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 44px}
+.kop h1{font-family:"Rozha One",serif;font-weight:400;font-size:84px;letter-spacing:.015em;line-height:1;white-space:nowrap}
+.kop p{font-size:17px;font-weight:700;line-height:1.35}
+.kop p:last-child{text-align:right}
+.alamat{height:42px;border-bottom:2px solid var(--tinta);display:flex;justify-content:space-between;align-items:center;padding:0 44px;font-size:15px;font-weight:700}
+.alamat a{color:inherit;text-decoration:none;margin-right:22px}
+.alamat button{font:inherit;color:inherit;background:none;border:0;margin-left:18px;cursor:pointer}
+.alamat button[aria-pressed=true]{background:var(--tinta);color:var(--kertas);padding:3px 8px}
+
+main{display:grid;grid-template-columns:1fr 520px 1fr;gap:40px;padding:0 44px;height:730px}
+.sisi{display:grid;grid-template-rows:repeat(4,1fr);align-content:stretch}
+.sel{display:grid;grid-template-columns:118px 1fr;column-gap:18px;align-items:center;border-bottom:1px solid var(--garis);color:inherit;text-decoration:none;padding:0 6px}
+.sisi .sel:last-child{border-bottom:0}
+.sel .angka{font-size:92px;text-align:right}
+.sel b{display:block;font-size:27px;font-weight:800;line-height:1}
+.sel span{display:block;font-size:15px;color:var(--abu);margin-top:7px;line-height:1.3;font-weight:500}
+.sel small{display:block;font-size:13px;font-weight:700;margin-top:6px;color:var(--abu)}
+.sel.aktif{background:var(--biru);color:#fff}
+.sel.aktif span,.sel.aktif small,.sel.aktif .angka{color:#fff}
+.cara{padding:0 6px;display:flex;flex-direction:column;justify-content:center}
+.cara b{font-size:17px;font-weight:800}
+.cara p{font-size:15px;line-height:1.45;color:var(--abu);margin-top:6px;max-width:34ch;font-weight:500}
+
+.blok{position:relative;margin-top:26px;height:678px}
+.jepit{position:absolute;left:-10px;right:-10px;top:0;height:30px;background:linear-gradient(180deg,#8f8f8f,#4c4c4c 45%,#2d2d2d);border-radius:3px;z-index:3;box-shadow:0 3px 5px rgba(0,0,0,.25)}
+.jepit::before,.jepit::after{content:"";position:absolute;top:8px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#777 60%,#333)}
+.jepit::before{left:120px}.jepit::after{right:120px}
+.tumpuk{position:absolute;left:0;right:0;top:22px;bottom:0;background:var(--lembar);border:1px solid var(--garis)}
+.tumpuk.b{transform:translate(5px,6px)}.tumpuk.c{transform:translate(10px,12px)}
+.lembar{position:absolute;left:0;right:0;top:22px;bottom:0;background:var(--lembar);border:1px solid var(--garis);box-shadow:0 14px 26px -18px rgba(27,26,23,.5);padding:26px 34px 24px;display:flex;flex-direction:column;z-index:2}
+.atas{display:flex;justify-content:space-between;font-size:21px;font-weight:800;color:var(--biru)}
+.tgl{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin-top:14px}
+.tgl .angka{font-size:268px;color:var(--biru)}
+.tgl i{font-style:normal;font-size:15px;font-weight:700;color:var(--abu);padding-bottom:22px}
+.tgl i:last-child{text-align:right}
+.pita{margin-top:20px;background:var(--biru);color:#fff;text-align:center;font-size:20px;font-weight:800;padding:7px 0 6px}
+.tanya{margin-top:24px;font-size:31px;line-height:1.2;font-weight:700;text-align:center;letter-spacing:-.012em;text-wrap:balance;flex:1}
+.tanya em{font-style:normal;color:var(--biru);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.sobek{font:800 21px/1 "Archivo",sans-serif;font-stretch:68%;letter-spacing:.08em;text-transform:uppercase;background:var(--tinta);color:var(--lembar);border:0;padding:17px 0 15px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="kop">
+  <p class="k">Kartu obrolan<br>Cuma truth, nggak ada dare</p>
+  <h1>TRUTH OR TRUTH</h1>
+  <p class="k">298 pertanyaan · 7 mode<br>Indonesia &amp; English</p>
+</header>
+<div class="alamat k">
+  <nav><a href="#">Tentang</a><a href="#">FAQ</a><a href="#">Kontak</a></nav>
+  <div><button aria-pressed="true">ID</button><button>EN</button><button>Tema: Sobek</button></div>
+</div>
+
+<main>
+  <div class="sisi">
+    <a class="sel" href="#"><span class="angka" style="color:var(--merah)">40</span><div><b class="k">Jatuh Cinta</b><span>Pertanyaan ringan buat mencairkan suasana.</span></div></a>
+    <a class="sel aktif" href="#"><span class="angka">30</span><div><b class="k">Obrolan Dalam</b><span>Untuk hati yang berani.</span><small class="k">Sedang dibuka · lembar ke-7</small></div></a>
+    <a class="sel" href="#"><span class="angka" style="color:var(--tinta)">32</span><div><b class="k">Mode Versus</b><span>Voting siapa yang paling cocok, tentukan pemenangnya.</span></div></a>
+    <a class="sel" href="#"><span class="angka" style="color:var(--hijau)">40</span><div><b class="k">Kehidupan Menikah</b><span>Untuk pasangan seumur hidup.</span></div></a>
+  </div>
+
+  <section class="blok" aria-label="Pertanyaan">
+    <div class="tumpuk c"></div><div class="tumpuk b"></div>
+    <div class="jepit"></div>
+    <article class="lembar">
+      <p class="atas k"><span>Obrolan Dalam</span><span>Deep Talk</span></p>
+      <div class="tgl"><i class="k">dari 30<br>lembar</i><span class="angka">7</span><i class="k">sisa 23<br>lembar</i></div>
+      <p class="pita k">Untuk hati yang berani</p>
+      <p class="tanya">Apa <em>ketakutan</em> terbesarmu yang jarang kamu akui ke dirimu sendiri?</p>
+      <button class="sobek">Sobek, lanjut</button>
+    </article>
+  </section>
+
+  <div class="sisi">
+    <a class="sel" href="#"><span class="angka" style="color:var(--jingga)">40</span><div><b class="k">Boys Gang</b><span>Cair dulu, makin dalam.</span></div></a>
+    <a class="sel" href="#"><span class="angka" style="color:var(--magenta)">40</span><div><b class="k">Girls Gang</b><span>Jujur, dalam, dan aman.</span></div></a>
+    <a class="sel" href="#"><span class="angka" style="color:var(--cokelat)">36</span><div><b class="k">Waktu Keluarga</b><span>Untuk mereka yang membesarkanmu.</span></div></a>
+    <div class="cara"><b class="k">Cara main</b><p>Pilih tumpukan. Bacakan keras-keras. Jawab jujur. Sobek, lalu giliran berikutnya.</p></div>
+  </div>
+</main>
+</body>
+</html>

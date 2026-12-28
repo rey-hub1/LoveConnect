@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truth or Truth — Partisi Kaca Warna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--baja:#131313;--bening:#e8ebe2;--bening2:#dfe3d8;--kobalt:#1f44d6;--amber:#f0a400;--oxblood:#7b1e22;--teks:#171717}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:var(--baja);font-family:"Hanken Grotesk",sans-serif;color:var(--teks);padding:12px}
+.dinding{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(8,1fr);gap:12px;height:100%}
+.kaca{background:var(--bening);padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;color:inherit;text-decoration:none;position:relative;overflow:hidden}
+/* gelembung kecil pada kaca lembaran yang digiling tangan */
+.kaca::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:
+  radial-gradient(circle at 18% 22%,rgba(255,255,255,.9) 0 1.5px,transparent 2px),
+  radial-gradient(circle at 71% 64%,rgba(255,255,255,.8) 0 1px,transparent 1.6px),
+  radial-gradient(circle at 44% 83%,rgba(0,0,0,.08) 0 1px,transparent 1.6px),
+  linear-gradient(100deg,rgba(255,255,255,.35),transparent 38%)}
+.kaca.buram{background:var(--bening2)}
+.kaca.kobalt{background:var(--kobalt);color:#fff}
+.kaca.amber{background:var(--amber)}
+.kaca.oxblood{background:var(--oxblood);color:#fff}
+.nama{font-size:27px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.kecil{font-size:15px;font-weight:500;line-height:1.35}
+.jml{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+
+.merek{grid-column:1/6;grid-row:1/4}
+.merek h1{font-size:92px;font-weight:500;letter-spacing:-.045em;line-height:.92}
+.tanya{grid-column:6/13;grid-row:1/6;padding:40px 44px}
+.tanya p.q{font-size:58px;font-weight:500;letter-spacing:-.03em;line-height:1.06;text-wrap:balance;max-width:16ch}
+.tanya p.q b{font-weight:700;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.tanya .bawah{display:flex;justify-content:space-between;align-items:end}
+.tanya button{font:600 20px/1 "Hanken Grotesk",sans-serif;color:var(--kobalt);background:#fff;border:0;padding:20px 30px;cursor:pointer}
+.m1{grid-column:1/3;grid-row:4/6}.m2{grid-column:3/6;grid-row:4/6}
+.m3{grid-column:1/4;grid-row:6/9}.m4{grid-column:4/6;grid-row:6/9}
+.m5{grid-column:6/9;grid-row:6/8}.m6{grid-column:9/11;grid-row:6/8}.m7{grid-column:11/13;grid-row:6/8}
+.s1{grid-column:6/8;grid-row:8/9}.s2{grid-column:8/11;grid-row:8/9}.s3{grid-column:11/13;grid-row:8/9}
+.baris{flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;padding:0 24px}
+.baris a,.baris button{font:600 15px/1 "Hanken Grotesk",sans-serif;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="dinding">
+  <header class="kaca merek"><h1>Truth<br>or Truth</h1><p class="kecil">Cuma truth. Nggak ada dare.<br>298 pertanyaan dalam tujuh mode.</p></header>
+
+  <section class="kaca kobalt tanya" aria-label="Pertanyaan">
+    <p class="q">Apa <b>ketakutan</b> terbesarmu yang jarang kamu akui ke dirimu sendiri?</p>
+    <div class="bawah"><p class="kecil">Obrolan Dalam<br>7 dari 30</p><button>Berikutnya</button></div>
+  </section>
+
+  <a class="kaca m1" href="#"><span class="nama">Jatuh Cinta</span><span class="jml">40</span></a>
+  <a class="kaca kobalt m2" href="#"><span class="nama">Obrolan Dalam</span><span class="kecil">Untuk hati yang berani.<br><span class="jml">30</span></span></a>
+  <a class="kaca amber m3" href="#"><span class="nama">Mode Versus</span><span class="kecil">Voting siapa yang paling cocok, tentukan pemenangnya.<br><span class="jml">32</span></span></a>
+  <a class="kaca buram m4" href="#"><span class="nama">Kehidupan Menikah</span><span class="jml">40</span></a>
+  <a class="kaca m5" href="#"><span class="nama">Boys Gang</span><span class="kecil">Cair dulu, makin dalam.<br><span class="jml">40</span></span></a>
+  <a class="kaca oxblood m6" href="#"><span class="nama">Girls Gang</span><span class="jml">40</span></a>
+  <a class="kaca buram m7" href="#"><span class="nama">Waktu Keluarga</span><span class="jml">36</span></a>
+
+  <div class="kaca buram baris s1"><button>ID</button><button>EN</button></div>
+  <nav class="kaca baris s2"><a href="#">Tentang</a><a href="#">FAQ</a><a href="#">Kontak</a></nav>
+  <div class="kaca buram baris s3"><button>Tema: Siang</button></div>
+</div>
+</body>
+</html>

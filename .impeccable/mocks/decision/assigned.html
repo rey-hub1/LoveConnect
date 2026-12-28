@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truth or Truth — Spanduk Warung Tenda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Yellowtail&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kain:#f5f1e3; --navy:#16206e; --hijau:#a8e60c; --oranye:#ff6a13;
+  --pink:#ff3e8e; --kuning:#ffd60a; --merah:#e2242c; --biru:#1d55e0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:var(--kain);color:var(--navy);font-family:"Schibsted Grotesk",sans-serif;position:relative}
+/* lipatan kain: spanduk yang tiap pagi dilipat lalu digelar lagi */
+.lipat{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,transparent 24.7%,rgba(22,32,110,.07) 25%,rgba(255,255,255,.5) 25.25%,transparent 25.6%,transparent 49.7%,rgba(22,32,110,.08) 50%,rgba(255,255,255,.5) 50.25%,transparent 50.6%,transparent 74.7%,rgba(22,32,110,.07) 75%,rgba(255,255,255,.5) 75.25%,transparent 75.6%),
+  linear-gradient(180deg,transparent 49.6%,rgba(22,32,110,.07) 50%,rgba(255,255,255,.5) 50.3%,transparent 50.8%)}
+.kelim{position:absolute;inset:16px;border:5px solid var(--merah);outline:2px solid var(--navy);outline-offset:5px;pointer-events:none}
+.mata{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#2a2a2a 0 34%,#c9c4b4 36% 58%,#8d8878 60% 68%,transparent 70%)}
+.mata.a{left:34px;top:34px}.mata.b{right:34px;top:34px}.mata.c{left:34px;bottom:34px}.mata.d{right:34px;bottom:34px}
+
+.cat{font-family:"Bowlby One",sans-serif;-webkit-text-stroke:var(--s,5px) var(--navy);paint-order:stroke fill;line-height:.9;letter-spacing:.01em}
+
+header{position:absolute;left:84px;right:84px;top:52px;display:flex;justify-content:space-between;align-items:center}
+.semboyan{font-weight:800;font-size:19px;letter-spacing:.34em;text-transform:uppercase}
+.plat{display:flex;gap:10px}
+.plat button{font:800 14px/1 "Schibsted Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:transparent;border:3px solid var(--navy);padding:9px 14px;cursor:pointer}
+.plat button[aria-pressed=true]{background:var(--kuning)}
+
+.judul{position:absolute;left:84px;top:104px;display:flex;align-items:baseline;gap:26px;white-space:nowrap}
+.judul .cat{font-size:158px;--s:8px}
+.judul .t1{color:var(--hijau);text-shadow:9px 9px 0 var(--merah)}
+.judul .t2{color:var(--oranye);text-shadow:9px 9px 0 var(--biru)}
+.judul .or{font-family:"Yellowtail",cursive;font-size:104px;color:var(--merah);transform:rotate(-8deg) translateY(-18px);display:inline-block}
+
+.sedia{position:absolute;left:92px;top:292px;font-family:"Yellowtail",cursive;font-size:60px;color:var(--merah);transform:rotate(-5deg)}
+.menu{position:absolute;left:84px;top:372px;width:800px;display:grid;grid-template-columns:1fr 1fr;column-gap:44px;row-gap:14px;list-style:none}
+.menu li{display:grid;grid-template-columns:auto 1fr auto;align-items:end;column-gap:10px;padding-bottom:10px}
+.menu a{color:inherit;text-decoration:none;display:contents}
+.menu .nama{font-size:35px;--s:4px;text-shadow:4px 4px 0 var(--navy)}
+.menu .titik{border-bottom:5px dotted var(--navy);transform:translateY(-9px);opacity:.55}
+.menu .jml{font-family:"Bowlby One",sans-serif;font-size:35px;line-height:.9;color:var(--navy)}
+.menu .ket{grid-column:1/-1;font-size:16px;font-weight:600;margin-top:7px;line-height:1.3}
+.c1{color:var(--pink)}.c2{color:var(--kuning)}.c3{color:var(--hijau)}.c4{color:var(--oranye)}
+
+.papan{position:absolute;right:92px;top:300px;width:420px;background:#fffdf6;border:4px solid var(--navy);padding:34px 32px 28px;transform:rotate(1.6deg);box-shadow:0 2px 0 rgba(22,32,110,.25),0 18px 30px -12px rgba(22,32,110,.35)}
+.papan::before,.papan::after{content:"";position:absolute;top:-20px;width:30px;height:38px;background:linear-gradient(180deg,#3a3a3a,#111);border-radius:4px 4px 2px 2px}
+.papan::before{left:54px}.papan::after{right:54px}
+.papan p.tanya{font-weight:800;font-size:33px;line-height:1.16;letter-spacing:-.01em;text-wrap:balance}
+.papan mark{background:var(--hijau);color:inherit;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.papan .asal{margin-top:20px;display:flex;justify-content:space-between;font-size:15px;font-weight:600;border-top:3px solid var(--navy);padding-top:12px}
+.papan .lagi{margin-top:20px;width:100%;font-family:"Bowlby One",sans-serif;font-size:22px;letter-spacing:.03em;color:var(--navy);background:var(--oranye);border:4px solid var(--navy);padding:14px 16px 12px;cursor:pointer;box-shadow:5px 5px 0 var(--navy)}
+
+footer{position:absolute;left:84px;right:84px;bottom:50px;display:flex;justify-content:space-between;align-items:end}
+footer .oleh{font-family:"Yellowtail",cursive;font-size:34px;color:var(--biru)}
+footer nav{display:flex;gap:28px}
+footer nav a{color:var(--navy);font-weight:800;font-size:15px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="lipat"></div><div class="kelim"></div>
+<i class="mata a"></i><i class="mata b"></i><i class="mata c"></i><i class="mata d"></i>
+
+<header>
+  <p class="semboyan">Cuma truth. Nggak ada dare.</p>
+  <div class="plat">
+    <button aria-pressed="true">ID</button><button>EN</button>
+    <button>Tema: Kain Putih</button>
+  </div>
+</header>
+
+<h1 class="judul"><span class="cat t1">TRUTH</span><span class="or">or</span><span class="cat t2">TRUTH</span></h1>
+
+<p class="sedia">Sedia:</p>
+<ul class="menu">
+  <li><a href="#"><span class="cat nama c1">JATUH CINTA</span><span class="titik"></span><span class="jml">40</span><span class="ket">Pertanyaan ringan buat mencairkan suasana.</span></a></li>
+  <li><a href="#"><span class="cat nama c4">BOYS GANG</span><span class="titik"></span><span class="jml">40</span><span class="ket">Cair dulu, makin dalam.</span></a></li>
+  <li><a href="#"><span class="cat nama c2">OBROLAN DALAM</span><span class="titik"></span><span class="jml">30</span><span class="ket">Untuk hati yang berani.</span></a></li>
+  <li><a href="#"><span class="cat nama c1">GIRLS GANG</span><span class="titik"></span><span class="jml">40</span><span class="ket">Jujur, dalam, dan aman.</span></a></li>
+  <li><a href="#"><span class="cat nama c3">MODE VERSUS</span><span class="titik"></span><span class="jml">32</span><span class="ket">Voting siapa yang paling cocok, tentukan pemenangnya.</span></a></li>
+  <li><a href="#"><span class="cat nama c2">WAKTU KELUARGA</span><span class="titik"></span><span class="jml">36</span><span class="ket">Untuk mereka yang membesarkanmu.</span></a></li>
+  <li><a href="#"><span class="cat nama c4">KEHIDUPAN MENIKAH</span><span class="titik"></span><span class="jml">40</span><span class="ket">Untuk pasangan seumur hidup.</span></a></li>
+</ul>
+
+<section class="papan" aria-label="Contoh pertanyaan">
+  <p class="tanya">Apa <mark>ketakutan</mark> terbesarmu yang jarang kamu akui ke dirimu sendiri?</p>
+  <p class="asal"><span>Obrolan Dalam</span><span>7 dari 30</span></p>
+  <button class="lagi">PERTANYAAN LAIN</button>
+</section>
+
+<footer>
+  <p class="oleh">Reyno Nawfal Ghaisan</p>
+  <nav><a href="#">Tentang</a><a href="#">FAQ</a><a href="#">Kontak</a></nav>
+</footer>
+</body>
+</html>

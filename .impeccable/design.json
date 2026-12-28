@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-22T11:19:03+00:00",
+  "title": "Design System: Truth or Truth",
+  "extensions": {
+    "colorMeta": {
+      "kalender-board": {
+        "role": "primary",
+        "displayName": "Board Red",
+        "canonical": "#cf2018",
+        "tonalRamp": [
+          "oklch(15% 0.2 29)",
+          "oklch(27% 0.2 29)",
+          "oklch(39% 0.2 29)",
+          "oklch(51% 0.2 29)",
+          "oklch(63% 0.2 29)",
+          "oklch(75% 0.2 29)",
+          "oklch(86% 0.2 29)",
+          "oklch(95% 0.2 29)"
+        ]
+      },
+      "kalender-gold": {
+        "role": "secondary",
+        "displayName": "Foil Gold",
+        "canonical": "#ffd22e",
+        "tonalRamp": [
+          "oklch(15% 0.17 92)",
+          "oklch(27% 0.17 92)",
+          "oklch(39% 0.17 92)",
+          "oklch(51% 0.17 92)",
+          "oklch(63% 0.17 92)",
+          "oklch(75% 0.17 92)",
+          "oklch(86% 0.17 92)",
+          "oklch(95% 0.17 92)"
+        ]
+      },
+      "kalender-sheet": {
+        "role": "neutral",
+        "displayName": "Pad Sheet",
+        "canonical": "#fffefa",
+        "tonalRamp": [
+          "oklch(15% 0.01 95)",
+          "oklch(27% 0.01 95)",
+          "oklch(39% 0.01 95)",
+          "oklch(51% 0.01 95)",
+          "oklch(63% 0.01 95)",
+          "oklch(75% 0.01 95)",
+          "oklch(86% 0.01 95)",
+          "oklch(95% 0.01 95)"
+        ]
+      },
+      "spanduk-cloth": {
+        "role": "neutral",
+        "displayName": "Banner Cloth",
+        "canonical": "#eff2ec",
+        "tonalRamp": [
+          "oklch(15% 0.01 130)",
+          "oklch(27% 0.01 130)",
+          "oklch(39% 0.01 130)",
+          "oklch(51% 0.01 130)",
+          "oklch(63% 0.01 130)",
+          "oklch(75% 0.01 130)",
+          "oklch(86% 0.01 130)",
+          "oklch(95% 0.01 130)"
+        ]
+      },
+      "spanduk-navy": {
+        "role": "primary",
+        "displayName": "Outline Navy",
+        "canonical": "#151f6d",
+        "tonalRamp": [
+          "oklch(15% 0.14 272)",
+          "oklch(27% 0.14 272)",
+          "oklch(39% 0.14 272)",
+          "oklch(51% 0.14 272)",
+          "oklch(63% 0.14 272)",
+          "oklch(75% 0.14 272)",
+          "oklch(86% 0.14 272)",
+          "oklch(95% 0.14 272)"
+        ]
+      },
+      "spanduk-lime": {
+        "role": "tertiary",
+        "displayName": "Stabilo Lime",
+        "canonical": "#a6e30a",
+        "tonalRamp": [
+          "oklch(15% 0.22 128)",
+          "oklch(27% 0.22 128)",
+          "oklch(39% 0.22 128)",
+          "oklch(51% 0.22 128)",
+          "oklch(63% 0.22 128)",
+          "oklch(75% 0.22 128)",
+          "oklch(86% 0.22 128)",
+          "oklch(95% 0.22 128)"
+        ]
+      },
+      "spanduk-orange": {
+        "role": "secondary",
+        "displayName": "Paint Orange",
+        "canonical": "#ff6a13",
+        "tonalRamp": [
+          "oklch(15% 0.2 45)",
+          "oklch(27% 0.2 45)",
+          "oklch(39% 0.2 45)",
+          "oklch(51% 0.2 45)",
+          "oklch(63% 0.2 45)",
+          "oklch(75% 0.2 45)",
+          "oklch(86% 0.2 45)",
+          "oklch(95% 0.2 45)"
+        ]
+      },
+      "kaca-steel": {
+        "role": "neutral",
+        "displayName": "Glazing Steel",
+        "canonical": "#131313",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(27% 0 0)",
+          "oklch(39% 0 0)",
+          "oklch(51% 0 0)",
+          "oklch(63% 0 0)",
+          "oklch(75% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "kaca-clear": {
+        "role": "neutral",
+        "displayName": "Seeded Clear",
+        "canonical": "#e9ece3",
+        "tonalRamp": [
+          "oklch(15% 0.012 120)",
+          "oklch(27% 0.012 120)",
+          "oklch(39% 0.012 120)",
+          "oklch(51% 0.012 120)",
+          "oklch(63% 0.012 120)",
+          "oklch(75% 0.012 120)",
+          "oklch(86% 0.012 120)",
+          "oklch(95% 0.012 120)"
+        ]
+      },
+      "kaca-cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt Glass",
+        "canonical": "#1f44d6",
+        "tonalRamp": [
+          "oklch(15% 0.2 266)",
+          "oklch(27% 0.2 266)",
+          "oklch(39% 0.2 266)",
+          "oklch(51% 0.2 266)",
+          "oklch(63% 0.2 266)",
+          "oklch(75% 0.2 266)",
+          "oklch(86% 0.2 266)",
+          "oklch(95% 0.2 266)"
+        ]
+      },
+      "kaca-amber": {
+        "role": "secondary",
+        "displayName": "Amber Glass",
+        "canonical": "#f2a900",
+        "tonalRamp": [
+          "oklch(15% 0.17 78)",
+          "oklch(27% 0.17 78)",
+          "oklch(39% 0.17 78)",
+          "oklch(51% 0.17 78)",
+          "oklch(63% 0.17 78)",
+          "oklch(75% 0.17 78)",
+          "oklch(86% 0.17 78)",
+          "oklch(95% 0.17 78)"
+        ]
+      },
+      "kaca-oxblood": {
+        "role": "tertiary",
+        "displayName": "Oxblood Glass",
+        "canonical": "#7a1d22",
+        "tonalRamp": [
+          "oklch(15% 0.12 20)",
+          "oklch(27% 0.12 20)",
+          "oklch(39% 0.12 20)",
+          "oklch(51% 0.12 20)",
+          "oklch(63% 0.12 20)",
+          "oklch(75% 0.12 20)",
+          "oklch(86% 0.12 20)",
+          "oklch(95% 0.12 20)"
+        ]
+      },
+      "polos-ink": {
+        "role": "primary",
+        "displayName": "Plain Ink",
+        "canonical": "#111211",
+        "tonalRamp": [
+          "oklch(15% 0.003 140)",
+          "oklch(27% 0.003 140)",
+          "oklch(39% 0.003 140)",
+          "oklch(51% 0.003 140)",
+          "oklch(63% 0.003 140)",
+          "oklch(75% 0.003 140)",
+          "oklch(86% 0.003 140)",
+          "oklch(95% 0.003 140)"
+        ]
+      },
+      "polos-ground": {
+        "role": "neutral",
+        "displayName": "Plain Paper",
+        "canonical": "#f1f2ef",
+        "tonalRamp": [
+          "oklch(15% 0.004 120)",
+          "oklch(27% 0.004 120)",
+          "oklch(39% 0.004 120)",
+          "oklch(51% 0.004 120)",
+          "oklch(63% 0.004 120)",
+          "oklch(75% 0.004 120)",
+          "oklch(86% 0.004 120)",
+          "oklch(95% 0.004 120)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "kalender-numeral": {
+        "displayName": "Calendar numeral",
+        "purpose": "The date-sized number on the pad, mode counts and the Sobek wordmark."
+      },
+      "kalender-label": {
+        "displayName": "Condensed label",
+        "purpose": "Every uppercase label in Sobek, Archivo at 68% width."
+      },
+      "spanduk-lettering": {
+        "displayName": "Painted lettering",
+        "purpose": "Wordmark, mode names and buttons in Spanduk; always with navy stroke and letter shade."
+      },
+      "spanduk-script": {
+        "displayName": "Brush script",
+        "purpose": "Short flourishes only: Sedia, the tagline, the maker's name."
+      },
+      "kaca-display": {
+        "displayName": "Pane display",
+        "purpose": "Brand and question type inside a pane, never across a bar."
+      },
+      "polos-display": {
+        "displayName": "Plain display",
+        "purpose": "The only voice in Polos; weight does the work colour would."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pad",
+        "value": "0 18px 30px -20px rgb(40 6 4 / 0.7)",
+        "purpose": "The Sobek pad and text sheet resting on the board."
+      },
+      {
+        "name": "note",
+        "value": "0 1px 0 rgb(21 31 109 / 0.14), 0 16px 26px -16px rgb(21 31 109 / 0.5)",
+        "purpose": "The Spanduk paper note on the cloth."
+      },
+      {
+        "name": "letter-shade",
+        "value": "0.06em 0.06em 0 currentColor",
+        "purpose": "Text shadow on Spanduk lettering only; never a box shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default for state changes in every world."
+      },
+      {
+        "name": "tear",
+        "value": "0.55s ease-in, keyframed rotate/translate, opaque until 42%",
+        "purpose": "Sobek: the top sheet swings off and falls."
+      },
+      {
+        "name": "brighten",
+        "value": "0.8s cubic-bezier(0.22, 1, 0.36, 1) opacity 1 to 0 on a clear overlay",
+        "purpose": "Kaca: a pane blanks, then its colour comes up. Nothing slides."
+      },
+      {
+        "name": "swap",
+        "value": "0.2s out, 0.2s in, small rotate",
+        "purpose": "Spanduk: the note is pulled from its clips and a new one slipped in."
+      },
+      {
+        "name": "appear",
+        "value": "0.4s cubic-bezier(0.22, 1, 0.36, 1) opacity, blur 6px, translateY 8px",
+        "purpose": "Polos: a new question resolves into place."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sobek-two-column",
+        "value": "1119px"
+      },
+      {
+        "name": "sobek-one-column",
+        "value": "759px"
+      },
+      {
+        "name": "spanduk-menu-one-column",
+        "value": "1039px"
+      },
+      {
+        "name": "spanduk-stack",
+        "value": "819px"
+      },
+      {
+        "name": "kaca-restack",
+        "value": "1099px"
+      },
+      {
+        "name": "kaca-phone",
+        "value": "699px"
+      },
+      {
+        "name": "polos-stack",
+        "value": "899px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Sobek button",
+      "kind": "button",
+      "refersTo": "kalender-button",
+      "description": "The bar under the tear-off pad: tear and continue.",
+      "html": "<button class=\"ds-kl-btn\">Sobek, lanjut</button>",
+      "css": ".ds-kl-btn { padding: 18px 18px 16px; background: #1a1917; color: #fffefa; border: 2px solid #1a1917; font: 800 1.3rem/1 Archivo, system-ui, sans-serif; font-stretch: 68%; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.08s; } .ds-kl-btn:hover { background: #ffd22e; border-color: #ffd22e; color: #1a1917; } .ds-kl-btn:active { transform: translateY(2px); } .ds-kl-btn:focus-visible { outline: 3px solid #ffd22e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Spanduk button",
+      "kind": "button",
+      "refersTo": "spanduk-button",
+      "description": "A painted plate: the one filled, outlined control on the cloth.",
+      "html": "<button class=\"ds-sp-btn\">Lanjut</button>",
+      "css": ".ds-sp-btn { padding: 18px 22px 14px; background: #ff6a13; color: #151f6d; border: 3px solid #151f6d; font: 400 1.6rem/1.05 'Bowlby One', 'Arial Black', sans-serif; letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer; transition: background-color 0.15s, transform 0.1s; } .ds-sp-btn:hover { background: #ffd60a; } .ds-sp-btn:active { transform: scale(0.97); } .ds-sp-btn:focus-visible { outline: 3px dashed #151f6d; outline-offset: 4px; }"
+    },
+    {
+      "name": "Kaca action pane",
+      "kind": "button",
+      "refersTo": "kaca-button",
+      "description": "The brightest pane on the wall; it floods with the mode's glass on hover and focus.",
+      "html": "<button class=\"ds-kc-btn\"><span>Lanjut</span><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-kc-btn { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-width: 320px; padding: 24px; background: #fdfef9; color: #161616; border: 0; font: 600 2.2rem/1 'Hanken Grotesk', system-ui, sans-serif; letter-spacing: -0.03em; cursor: pointer; transition: background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s; } .ds-kc-btn:hover, .ds-kc-btn:focus-visible { background: #1f44d6; color: #fff; } .ds-kc-btn:focus-visible { outline: 3px solid currentColor; outline-offset: -7px; }"
+    },
+    {
+      "name": "Polos button",
+      "kind": "button",
+      "refersTo": "polos-button",
+      "description": "The only rounded control in the product.",
+      "html": "<button class=\"ds-po-btn\">Lanjut</button>",
+      "css": ".ds-po-btn { min-width: 300px; padding: 22px 28px; background: #111211; color: #f1f2ef; border: 0; border-radius: 12px; font: 700 1.3rem/1 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: -0.01em; cursor: pointer; transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s; } .ds-po-btn:hover { opacity: 0.84; } .ds-po-btn:active { transform: scale(0.98); } .ds-po-btn:focus-visible { outline: 2px solid #111211; outline-offset: 4px; }"
+    },
+    {
+      "name": "Calendar sheet",
+      "kind": "custom",
+      "refersTo": "kalender-button",
+      "description": "Sobek's container: one question per sheet, the numeral at date scale.",
+      "html": "<article class=\"ds-kl-sheet\"><p class=\"ds-kl-top\"><span>Obrolan Dalam</span><span>Deep Talk</span></p><p class=\"ds-kl-num\">7</p><p class=\"ds-kl-band\">Untuk hati yang berani</p><p class=\"ds-kl-q\">Apa <mark>ketakutan</mark> terbesarmu yang jarang kamu akui?</p></article>",
+      "css": ".ds-kl-sheet { width: 420px; padding: 26px 30px; background: #fffefa; color: #1a1917; border: 1px solid #d9d3c4; box-shadow: 0 18px 30px -20px rgb(40 6 4 / 0.7); font-family: Archivo, system-ui, sans-serif; } .ds-kl-top { display: flex; justify-content: space-between; margin: 0; color: #1d3eaa; font-weight: 800; font-stretch: 68%; font-size: 1.2rem; letter-spacing: 0.04em; text-transform: uppercase; } .ds-kl-num { margin: 12px 0 0; text-align: center; color: #1d3eaa; font: 400 11rem/0.8 'Rozha One', Georgia, serif; } .ds-kl-band { margin: 18px 0 0; padding: 7px 10px 6px; background: #1d3eaa; color: #fff; text-align: center; font-weight: 800; font-stretch: 68%; font-size: 1.15rem; letter-spacing: 0.06em; text-transform: uppercase; } .ds-kl-q { margin: 22px 0 0; text-align: center; font-size: 1.7rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.012em; text-wrap: balance; } .ds-kl-q mark { background: none; color: #1d3eaa; text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.16em; }"
+    },
+    {
+      "name": "Menu row",
+      "kind": "nav",
+      "refersTo": "spanduk-button",
+      "description": "Spanduk's mode list: painted name, dot leader, question count.",
+      "html": "<a class=\"ds-sp-row\" href=\"#\"><span class=\"ds-sp-name\">Jatuh Cinta</span><span class=\"ds-sp-dots\"></span><span class=\"ds-sp-count\">40</span></a>",
+      "css": ".ds-sp-row { display: grid; grid-template-columns: auto minmax(14px, 1fr) auto; align-items: end; column-gap: 10px; width: 400px; padding: 6px 0 8px; color: #151f6d; text-decoration: none; font-family: 'Bowlby One', 'Arial Black', sans-serif; font-size: 2rem; line-height: 0.92; } .ds-sp-name { color: #ff3f8f; text-transform: uppercase; letter-spacing: 0.012em; -webkit-text-stroke: 0.052em #151f6d; paint-order: stroke fill; text-shadow: 0.06em 0.06em 0 #151f6d; transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1); } .ds-sp-dots { border-bottom: 5px dotted #151f6d; opacity: 0.5; transform: translateY(-0.55em); } .ds-sp-row:hover .ds-sp-name { transform: translate(-0.05em, -0.05em); text-shadow: 0.12em 0.12em 0 #151f6d; } .ds-sp-row:hover .ds-sp-count { color: #e0222a; } .ds-sp-row:focus-visible { outline: 3px dashed #151f6d; outline-offset: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The question lives on an object.",
+    "overview": "Truth or Truth has four themes, and each one is a whole world rather than a palette. A theme owns its page chrome, its home screen and its play screen (src/worlds/<name>). The game logic sits above them, so switching theme mid-game keeps the stack, the place in it and the Versus score.",
+    "keyCharacteristics": [
+      "Every world shows the same three things on its first screen: the name at object scale, all seven modes with their question counts, and one real sample question.",
+      "The key word of a question (marked *like this* in the data) is the single emphasis in each sentence.",
+      "Counters keep fixed slots. Numbers change; their position does not.",
+      "Corners are square everywhere except Polos."
+    ],
+    "rules": [
+      {
+        "name": "The Foil Rule",
+        "body": "Gold on board red is about 3.7:1, so it is reserved for text at 19px bold or larger.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Glass Rule",
+        "body": "Kaca never gains a fourth glass colour. Seven modes share three.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lettering Rule",
+        "body": "In Spanduk the stroke and shade belong to lettering. Body copy, labels and the paper note never get an outline.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do add new screens inside a world's own object: on the pad, on the cloth, as panes, or as type.",
+      "Do keep the game state in src/pages/Play.tsx so every world stays a view.",
+      "Do give a new mode a colour in each world's --m-<mode> list and a glass colour in Kaca's map.",
+      "Do check new copy in both Indonesian and English; Indonesian labels run longer."
+    ],
+    "donts": [
+      "Don't bring back glass blur, gradient text, glow shadows or floating particles.",
+      "Don't put a label above a heading. The heading carries itself.",
+      "Don't add a card grid of modes. Modes are a list, a menu or panes.",
+      "Don't write claims the site cannot back up: no user counts, no \"scientifically curated\", no AI."
+    ]
+  }
+}
